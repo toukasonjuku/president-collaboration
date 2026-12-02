@@ -4,6 +4,10 @@
 
 [公開サイト](https://okayama-u-halloween.momoshita.jp/)
 
+## LPを改修したいとき
+
+[LPを直したいとき](docs/first-edit.md) に、Geminiへの頼み方、Windowsでのプレビュー、PRの出し方をまとめています。
+
 ## 編集するファイル
 
 | 場所 | 内容 |
