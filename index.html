@@ -579,7 +579,27 @@
   .page-nav a { min-height:44px; }
   .pol img, .hw .ic img { height:auto; }
   @media(max-width:360px){.page-nav a{padding-left:12px;padding-right:12px}}
-</style>
+
+  /* 受賞者紹介の拡張 */
+  .award-winner {
+    display: inline-block; margin: 4px 0 12px; padding: 4px 14px; border-radius: 999px;
+    background: var(--lav); color: var(--navy); font-weight: 900; font-size: 15px;
+  }
+  .award-president .award-winner { background: var(--lav); color: var(--navy-2); }
+  .award-photo {
+    margin: 0 0 16px; border-radius: 14px; overflow: hidden;
+    box-shadow: 0 8px 20px rgba(43, 36, 83, .12);
+  }
+  .award-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30%; }
+  .award-photo figcaption { padding: 8px 12px; background: #fff; font-size: 13px; font-weight: 700; color: var(--muted); text-align: center; }
+  .award-quote {
+    margin: 14px 0 0; padding: 16px 18px; border-radius: 14px;
+    background: var(--cream); border-left: 4px solid var(--navy-2);
+    font-size: 15px; line-height: 1.85; color: var(--ink); font-weight: 700;
+    word-break: normal; line-break: normal;
+  }
+  .award-quote-costume { border-left-color: var(--orange); }
+  .award p { word-break: normal; line-break: normal; }</style>
 <noscript><style>.intro{display:none!important}.ch,.reveal,.box,.hero .fv,.hero .art-in{opacity:1!important;transform:none!important;animation:none!important}</style></noscript>
 <link rel="stylesheet" href="/assets/site-footer.css?v=1">
 <link rel="stylesheet" href="/assets/site-navigation.css?v=1">
@@ -868,19 +888,34 @@
     <div class="wrap">
       <div class="head">
         <span class="script reveal">Awards</span>
-        <h2 id="awards-title" class="split">仮装と提案に、ふたつの賞！</h2>
-        <p class="reveal">20:50〜21:00の「表彰・閉会」で表彰します。</p>
+        <h2 id="awards-title" class="split">受賞者のご紹介</h2>
+        <p class="reveal">20:50〜21:00の「表彰・閉会」にて、仮装大賞と学長賞が贈られました！</p>
       </div>
       <div class="awards-grid">
         <article class="panel award box">
           <p class="award-label">BEST COSTUME</p>
           <h3>仮装大賞</h3>
-          <p>一番仮装が目立っていた方に贈る賞！とっておきの仮装で、ハロウィンの夜を盛り上げよう！</p>
+          <span class="award-winner">所属団体：桃下村塾 ／ 受賞者：レッドさん（コナン）</span>
+          <figure class="award-photo">
+            <img src="images/costume-award-red.jpg" alt="写真左がコナンの仮装をした仮装大賞受賞者のレッドさん、右が那須学長のツーショット" width="1024" height="1366" loading="lazy" decoding="async">
+            <figcaption>写真左：レッドさん（コナン）／右：那須学長</figcaption>
+          </figure>
+          <p>一番仮装が目立ち、会場の視線を集めてハロウィンの夜を盛り上げた仮装が選ばれました。</p>
+          <blockquote class="award-quote award-quote-costume">
+            「中高生に間違われることが多い人生なので、この仮装を選びました。実際に着てみたら、悲しいことにめっちゃ似合ってると思いました。蝶ネクタイ、ありがとうございます！」
+          </blockquote>
         </article>
         <article class="panel award award-president box">
           <p class="award-label">PRESIDENT'S AWARD</p>
           <h3>学長賞</h3>
-          <p>一番提案にインパクトがあった方に贈る賞！あなたのアイデアを、学長へ届けよう！</p>
+          <span class="award-winner">発表団体：WIZARDS ／ 登壇者：森純名さん</span>
+          <figure class="award-photo">
+            <img src="images/president-award-mori.jpg" alt="学長賞の表彰状と目録を手に笑顔を見せる、WIZARDSの森純名さん" width="1200" height="1594" loading="lazy" decoding="async">
+          </figure>
+          <p>一番提案にインパクトがあり、大学全体の課題へとつながる視点が評価されました。</p>
+          <blockquote class="award-quote">
+            「受賞を励みに、身近な視点が誰かの役に立つと実感しました。発表で終わらせず、提案の実現に向け行動します。」
+          </blockquote>
         </article>
       </div>
     </div>
