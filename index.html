@@ -599,7 +599,20 @@
     word-break: normal; line-break: normal;
   }
   .award-quote-costume { border-left-color: var(--orange); }
-  .award p { word-break: normal; line-break: normal; }</style>
+  .award p { word-break: normal; line-break: normal; }
+
+  /* 当日の様子（集合写真）→ /report/ への導線 */
+  .report-teaser { display: grid; gap: 28px; align-items: center; }
+  @media (min-width: 860px) { .report-teaser { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 40px; } }
+  .report-photo { margin: 0; padding: 12px 12px 16px; transform: rotate(-1.2deg); }
+  .report-photo img { width: 100%; height: auto; border-radius: 14px; }
+  .report-photo figcaption { margin-top: 10px; text-align: center; font-size: 14px; font-weight: 700; color: var(--navy); }
+  .report-text h3 { margin: 0 0 12px; font-size: clamp(20px, 4.6vw, 26px); line-height: 1.6; color: var(--navy); }
+  .report-text p { margin: 0 0 22px; color: var(--muted); word-break: normal; line-break: normal; }
+  .report-points { list-style: none; margin: 0 0 26px; padding: 0; display: grid; gap: 10px; }
+  .report-points li { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: #fff; border-radius: 14px; box-shadow: 0 4px 14px rgba(43, 36, 83, .06); font-weight: 700; color: var(--navy); font-size: 15px; }
+  .report-points img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; object-position: center 25%; flex: none; }
+  @media (max-width: 599px) { .report-text .btn { width: 100%; padding: 0 18px; font-size: 15px; letter-spacing: .04em; } }</style>
 <noscript><style>.intro{display:none!important}.ch,.reveal,.box,.hero .fv,.hero .art-in{opacity:1!important;transform:none!important;animation:none!important}</style></noscript>
 <link rel="stylesheet" href="/assets/site-footer.css?v=1">
 <link rel="stylesheet" href="/assets/site-navigation.css?v=1">
@@ -678,6 +691,7 @@
     <div class="wrap">
       <a href="groups/">発表団体紹介 <span aria-hidden="true">↗</span></a>
       <a href="staff/">運営者一覧 <span aria-hidden="true">↗</span></a>
+      <a href="report/">当日の様子・インタビュー <span aria-hidden="true">↗</span></a>
     </div>
   </nav>
 </header>
@@ -729,6 +743,32 @@
       </div>
     </div>
     <svg class="hero-wave" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60C180 20 360 10 560 40S900 100 1100 70 1360 20 1440 30V110H0Z" fill="#fbf6ee"/></svg>
+  </section>
+
+  <!-- 当日の様子（集合写真） -->
+  <section id="report" aria-labelledby="report-title">
+    <div class="wrap">
+      <div class="head">
+        <span class="script reveal">Event Report</span>
+        <h2 id="report-title" class="split">当日の様子をお届け！</h2>
+      </div>
+      <div class="report-teaser">
+        <figure class="panel report-photo box">
+          <img src="images/report/group-photo.jpg" alt="ハロウィンの映像が映るスクリーンの前で、仮装した学生たちと金色のマントを羽織った那須学長がハートポーズで並ぶ集合写真" width="1200" height="700" loading="lazy" decoding="async">
+          <figcaption>学長コラボに集まったみんなで集合写真！</figcaption>
+        </figure>
+        <div class="report-text reveal">
+          <h3>仮装した学生と那須学長が<br>集まった、ハロウィンの夜。</h3>
+          <p>当日の写真と、発表した団体へのインタビューをまとめた特設ページを公開しました。</p>
+          <ul class="report-points">
+            <li><img src="images/report/president.jpg" alt="" width="901" height="1200" loading="lazy" decoding="async">金色のマントで登場した那須学長</li>
+            <li><img src="images/report/presentation-2.jpg" alt="" width="1200" height="675" loading="lazy" decoding="async">発表や仮装など、当日の写真</li>
+            <li><img src="images/report/venue.jpg" alt="" width="1200" height="904" loading="lazy" decoding="async">11団体の発表者インタビュー</li>
+          </ul>
+          <a class="btn" href="report/"><svg class="pk" aria-hidden="true" style="color:#2b2453"><use href="#i-pk"/></svg>当日の様子・インタビューを見る<svg class="arr" aria-hidden="true"><use href="#i-arr"/></svg></a>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- 2. このイベントのひとこと -->
@@ -889,7 +929,7 @@
       <div class="head">
         <span class="script reveal">Awards</span>
         <h2 id="awards-title" class="split">受賞者のご紹介</h2>
-        <p class="reveal">20:50〜21:00の「表彰・閉会」にて、仮装大賞と学長賞が贈られました！</p>
+        <p class="reveal">「表彰・閉会」にて、仮装大賞と学長賞が贈られました！</p>
       </div>
       <div class="awards-grid">
         <article class="panel award box">
