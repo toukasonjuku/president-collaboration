@@ -665,7 +665,35 @@
   .survey-prose { display: grid; gap: 14px; }
   .survey-prose p { margin: 0; font-size: 14.5px; line-height: 1.85; color: var(--ink); word-break: normal; line-break: normal; }
   .survey-prose strong { color: var(--navy); }
-  .survey-note { margin: 10px 0 0; font-size: 12px; color: var(--muted); text-align: right; }</style>
+  .survey-note { margin: 10px 0 0; font-size: 12px; color: var(--muted); text-align: right; }
+
+  /* イベント終了案内（ポップ仕様） */
+  .hero-ended {
+    display: inline-flex; align-items: center; flex-wrap: wrap; gap: 10px;
+    margin: 0 0 20px; padding: 10px 18px; border-radius: 18px;
+    background: linear-gradient(135deg, #ffe396 0%, #ffcf9b 55%, #ffc2dc 100%);
+    border: 2.5px solid #fff;
+    box-shadow: 0 4px 0 #d9661a, 0 12px 26px rgba(17, 13, 44, .32);
+    color: var(--navy); font-size: 14px; font-weight: 900; line-height: 1.6;
+    transform: rotate(-1.2deg);
+    word-break: normal; line-break: normal;
+  }
+  .ended-pill {
+    display: inline-block; padding: 2px 10px; border-radius: 999px;
+    background: var(--navy); color: #ffd97d; font-family: "Fredoka", sans-serif;
+    font-size: 12px; font-weight: 700; letter-spacing: .08em;
+  }
+  .ended-note {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
+    margin: 0 0 20px; padding: 13px 18px; border-radius: 18px;
+    background: linear-gradient(135deg, #fff6dc 0%, #ffe8d9 100%);
+    border: 2px dashed var(--orange);
+    box-shadow: 0 6px 16px rgba(245, 137, 58, .12);
+    color: var(--navy); font-size: 14px; font-weight: 900; line-height: 1.7;
+    word-break: normal; line-break: normal;
+  }
+  .ended-note .ended-pill { background: var(--orange); color: var(--navy); }
+</style>
 <noscript><style>.intro{display:none!important}.ch,.reveal,.box,.hero .fv,.hero .art-in{opacity:1!important;transform:none!important;animation:none!important}</style></noscript>
 <link rel="stylesheet" href="/assets/site-footer.css?v=1">
 <link rel="stylesheet" href="/assets/site-navigation.css?v=1">
@@ -757,6 +785,7 @@
     <div class="wrap">
       <div class="hero-grid">
         <div class="hero-text">
+          <p class="hero-ended fv" style="--d:50ms"><span class="ended-pill">THANK YOU!</span><span>本イベントは10月28日(水)に終了しました。たくさんのご来場ありがとうございました！</span></p>
           <h1 id="hero-title">
             <span class="ja fv" style="--d:100ms">那須学長と語る</span>
             <span class="en-wrap fv" style="--d:350ms"><img class="title-logo" id="title-en" src="images/title-logo.png" alt="HALLOWEEN PARTY" width="1160" height="434" fetchpriority="high"></span>
@@ -798,8 +827,214 @@
     <svg class="hero-wave" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60C180 20 360 10 560 40S900 100 1100 70 1360 20 1440 30V110H0Z" fill="#fbf6ee"/></svg>
   </section>
 
+  <!-- 2. このイベントのひとこと -->
+  <section id="concept" data-deco="concept">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="about-label reveal">
+          <span class="script">About</span>
+          <h2>このイベントの<br>ひとこと<svg aria-hidden="true"><use href="#c-pk"/></svg></h2>
+        </div>
+        <div class="vline"></div>
+        <div class="about-main">
+          <h3 class="split"><span class="u">学生の悩みを、</span><br><span class="u">解決策とセットで学長へ！</span></h3>
+          <p class="reveal">ハロウィンの夜に、サークル・団体の代表と那須学長が、肩の力を抜いて語り合う場！不満で終わらせず、自分たちで考えた解決策と大学に求める協力をセットで届けよう！</p>
+        </div>
+        <div class="polaroids reveal">
+          <figure class="pol p1" style="margin:0"><img src="images/polaroid-house.png" alt="満月の夜の洋館とジャック・オー・ランタンのイラスト" width="360" height="360" loading="lazy" decoding="async"></figure>
+          <figure class="pol p2" style="margin:0"><img class="president-portrait" src="images/president-waving.jpg" alt="手を振る那須学長のイラスト" width="1724" height="2362" loading="lazy" decoding="async"></figure>
+          <span class="script">Trick or<br>Treat!</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 3つの狙い -->
+  <section id="purpose" class="tone" data-deco="purpose">
+    <svg class="tone-wave" viewBox="0 0 1440 35" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22C240 2 480 0 720 16S1200 34 1440 10V35H0Z" fill="#fffaf3"/></svg>
+    <div class="wrap">
+      <div class="head">
+        <span class="script reveal">Purpose</span>
+        <h2 class="split">このイベントの<span class="big">3</span>つの狙い</h2>
+      </div>
+      <div class="aims">
+        <article class="aim box">
+          <div class="ic"><svg viewBox="0 0 44 44" fill="none" stroke="#3b3159" stroke-width="2" stroke-linejoin="round"><path d="M22 6C12 6 4 12.5 4 20.5c0 4.5 2.5 8.5 6.4 11.2L8.5 39l8.8-4.5c1.5.3 3.1.5 4.7.5 10 0 18-6.5 18-14.5S32 6 22 6z"/><circle cx="14.5" cy="20.5" r="1.8" fill="#3b3159"/><circle cx="22" cy="20.5" r="1.8" fill="#3b3159"/><circle cx="29.5" cy="20.5" r="1.8" fill="#3b3159"/></svg></div>
+          <div class="num">01</div>
+          <h3>現場の声を直接届ける</h3>
+          <p>サークル・団体が日頃感じている悩みを、学長へ直接伝える機会！</p>
+        </article>
+        <article class="aim box">
+          <div class="ic"><svg viewBox="0 0 44 44" fill="none" stroke="#3b3159" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 8a11 11 0 0 0-6.4 20c1.1.8 1.7 2 1.7 3.4V33h9.4v-1.6c0-1.4.6-2.6 1.7-3.4A11 11 0 0 0 22 8z"/><path d="M17.5 37h9M19 41h6M22 2v2.5M9 7l1.8 1.8M35 7l-1.8 1.8M4 19h2.5M37.5 19H40"/></svg></div>
+          <div class="num">02</div>
+          <h3>解決策とセットで提案</h3>
+          <p>不満で終わらせない！自分たちで考えた解決策を添えて提案！</p>
+        </article>
+        <article class="aim box">
+          <div class="ic"><svg viewBox="0 0 44 44" fill="none" stroke="#3b3159" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="14" r="5.5"/><path d="M12 34c0-6 4.5-10 10-10s10 4 10 10z"/><circle cx="10" cy="18" r="4"/><path d="M3 32c0-4 2.6-7 6.5-7 1.4 0 2.6.3 3.6.9"/><circle cx="34" cy="18" r="4"/><path d="M41 32c0-4-2.6-7-6.5-7-1.4 0-2.6.3-3.6.9"/></svg></div>
+          <div class="num">03</div>
+          <h3>ハロウィンで距離を縮める</h3>
+          <p>仮装で集まる非日常の場で、学長と学生の距離がぐっと近づく！</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 開催概要 ＋ 当日の流れ -->
+  <section data-deco="duo1">
+    <svg class="tone-wave" viewBox="0 0 1440 35" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22C240 2 480 0 720 16S1200 34 1440 10V35H0Z" fill="#fbf6ee"/></svg>
+    <div class="wrap">
+      <div class="duo">
+        <div id="overview">
+          <div class="head">
+            <span class="script reveal">Overview</span>
+            <h2 class="split">開催概要</h2>
+          </div>
+          <p class="ended-note reveal"><span class="ended-pill">THANK YOU!</span><span>本イベントは10月28日(水)に終了しました。たくさんのご来場ありがとうございました！</span></p>
+          <dl class="panel ov box">
+            <div><dt>名称</dt><dd>那須学長と語る HALLOWEEN PARTY</dd></div>
+            <div><dt>日時</dt><dd>2026年10月28日（水）18:30〜21:00<br><small>21:00〜 写真撮影・片付け<br>途中参加・途中退出OK</small></dd></div>
+            <div><dt>会場</dt><dd>岡山大学 KIBINOVE 1階<small>〒700-8530 岡山県岡山市北区津島中3-1-1<br><a href="https://www.orsd.okayama-u.ac.jp/kigyo/kibinove/" target="_blank" rel="noopener">会場へのアクセス（岡山大学） ↗</a></small></dd></div>
+            <div><dt>対象</dt><dd>どなたでも参加できます<br><small>主に岡山大学の学生を想定しています</small></dd></div>
+            <div><dt>参加費</dt><dd>無料（申込不要）</dd></div>
+            <div><dt>服装</dt><dd><strong>仮装必須</strong>（ドレスコード：ハロウィン）<br><small>帽子やマントなど、小物を使った仮装でも参加できます<br>運営によるコスプレアイテムの貸し出しもあります（数に限りがあります）。</small></dd></div>
+            <div><dt>主催</dt><dd>桃下村塾／岡山大学スタートアップ・ベンチャー創出本部</dd></div>
+            <div><dt>共催</dt><dd>RAC、JumpingCats、WIZARDS、ウエイトトレーニング部、コーヒーサークルゆげ、岡山大学祭実行委員会、NaXProject、岡大メシ、編入生の集い</dd></div>
+          </dl>
+        </div>
+        <div id="program">
+          <div class="head">
+            <span class="script reveal">Program</span>
+            <h2><span class="split">当日の流れ</span><span class="note reveal">確定タイムテーブル</span></h2>
+          </div>
+          <ol class="panel tl box">
+            <li class="reveal"><div class="time"><time datetime="2026-10-28T18:30:00+09:00">18:30</time><span class="time-end">〜<time datetime="2026-10-28T18:45:00+09:00">18:45</time></span></div><div><h3>開場・受付</h3><p>受付を済ませてご着席ください。</p></div></li>
+            <li class="reveal"><div class="time"><time datetime="2026-10-28T18:45:00+09:00">18:45</time><span class="time-end">〜<time datetime="2026-10-28T18:50:00+09:00">18:50</time></span></div><div><h3>開会</h3><p>ハロウィンパーティーの開会です。</p></div></li>
+            <li class="reveal"><div class="time"><time datetime="2026-10-28T18:50:00+09:00">18:50</time><span class="time-end">〜<time datetime="2026-10-28T19:15:00+09:00">19:15</time></span></div><div><h3>那須学長ご挨拶・ご講演</h3><p>那須学長によるご挨拶・ご講演。</p></div></li>
+            <li class="reveal"><div class="time"><time datetime="2026-10-28T19:15:00+09:00">19:15</time><span class="time-end">〜<time datetime="2026-10-28T20:30:00+09:00">20:30</time></span></div><div><h3>学生による発表</h3><p>各団体の学生が悩みと解決策を発表します。</p></div></li>
+            <li class="reveal"><div class="time"><time datetime="2026-10-28T20:30:00+09:00">20:30</time><span class="time-end">〜<time datetime="2026-10-28T20:50:00+09:00">20:50</time></span></div><div><h3>交流会</h3><p>学年・学部・サークルの垣根を越えて交流しましょう！</p></div></li>
+            <li class="reveal"><div class="time"><time datetime="2026-10-28T20:50:00+09:00">20:50</time><span class="time-end">〜<time datetime="2026-10-28T21:00:00+09:00">21:00</time></span></div><div><h3>表彰・閉会</h3><p>仮装大賞・学長賞の表彰と閉会。</p></div></li>
+            <li class="reveal"><div class="time"><time datetime="2026-10-28T21:00:00+09:00">21:00</time><span class="time-end">〜</span></div><div><h3>写真撮影・片付け</h3><p>記念撮影のあと、会場の片付けを行います。</p></div></li>
+          </ol>
+          <nav class="people-links" aria-label="イベントに関わる人たち">
+            <a href="groups/">発表団体の紹介を見る →</a>
+            <a href="staff/">スタッフ一覧を見る →</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 発表の進め方 ＋ ハロウィンの演出 -->
+  <section class="tone" data-deco="duo2">
+    <svg class="tone-wave" viewBox="0 0 1440 35" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22C240 2 480 0 720 16S1200 34 1440 10V35H0Z" fill="#fffaf3"/></svg>
+    <div class="wrap">
+      <div class="duo">
+        <div id="format">
+          <div class="head">
+            <span class="script reveal">Format</span>
+            <h2 class="split">発表の進め方</h2>
+          </div>
+          <div class="steps">
+            <article class="step box">
+              <div class="top"><svg viewBox="0 0 30 30"><path d="M15 3C8.4 3 3 7.4 3 12.8c0 3 1.7 5.7 4.3 7.5L6 25l5.9-3c1 .2 2 .3 3.1.3 6.6 0 12-4.4 12-9.8S21.6 3 15 3z" fill="#f5893a"/><circle cx="10" cy="13" r="1.4" fill="#fff"/><circle cx="15" cy="13" r="1.4" fill="#fff"/><circle cx="20" cy="13" r="1.4" fill="#fff"/></svg><div><div class="label">STEP 1</div><h3>悩み</h3></div></div>
+              <p>いま困っていることを、具体的な場面とあわせて！</p>
+            </article>
+            <article class="step box">
+              <div class="top"><svg viewBox="0 0 30 30" fill="none" stroke="#f5893a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4a8 8 0 0 0-4.7 14.5c.8.6 1.2 1.4 1.2 2.4V22h7v-1.1c0-1 .4-1.8 1.2-2.4A8 8 0 0 0 15 4z"/><path d="M12 25.5h6"/></svg><div><div class="label">STEP 2</div><h3>解決策</h3></div></div>
+              <p>自分たちで考えた案と、必要な協力！</p>
+            </article>
+            <article class="step box">
+              <div class="top"><svg viewBox="0 0 30 30"><circle cx="15" cy="10" r="5.5" fill="#f5893a"/><path d="M5 27c0-6 4.5-10 10-10s10 4 10 10z" fill="#f5893a"/></svg><div><div class="label">STEP 3</div><h3>学長へのお願い</h3></div></div>
+              <p>大学にしてほしい後押しを、学長に直接相談！</p>
+            </article>
+          </div>
+          <div class="pills reveal">
+            <span class="pill"><b>持ち時間</b>4分／団体（予定）</span>
+          </div>
+        </div>
+        <div id="halloween">
+          <div class="head">
+            <span class="script reveal">Halloween</span>
+            <h2 class="split">ハロウィンの演出</h2>
+          </div>
+          <div class="hw-row">
+            <article class="hw box">
+              <div class="ic"><svg viewBox="0 0 42 42"><path d="M8 32L22 4l2 9 9 19z" fill="#3b3159"/><ellipse cx="21" cy="33" rx="19" ry="5" fill="#3b3159"/><rect x="12" y="25" width="19" height="4" fill="#8a6cd0"/></svg></div>
+              <h3>ドレスコード<br>仮装必須</h3>
+              <p>参加には仮装が必須！帽子やマントなど、小物だけの仮装でもOK！<br>運営によるコスプレアイテムの貸し出しもあります（数に限りがあります）。</p>
+            </article>
+            <article class="hw box">
+              <div class="ic"><svg aria-hidden="true"><use href="#c-pk"/></svg></div>
+              <h3>会場装飾</h3>
+              <p>KIBINOVE 1階が、かぼちゃ・クモの巣・照明でハロウィン仕様に！</p>
+            </article>
+            <article class="hw box">
+              <div class="ic"><img src="images/president-nodding.png" alt="" width="1280" height="1280" loading="lazy" decoding="async"></div>
+              <h3>学長キャラクター</h3>
+              <p>那須学長のイラストが、チラシや告知に登場！</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. レセプションエリア -->
+  <section id="reception" data-deco="reception">
+    <svg class="tone-wave" viewBox="0 0 1440 35" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22C240 2 480 0 720 16S1200 34 1440 10V35H0Z" fill="#fbf6ee"/></svg>
+    <div class="wrap">
+      <div class="head">
+        <span class="script reveal">Free Networking</span>
+        <h2 class="split">フリー交流会</h2>
+      </div>
+      <div class="panel rc box">
+        <div>
+          <p class="big">発表のあとは、<br>学長を囲んで語り合う時間！</p>
+          <p>発表した団体も、聞きに来た人も、ここでは同じテーブル！発表の続きを話したり、気になった団体に声をかけたり、学長に直接質問したり。ハロウィンの夜を自由に楽しもう！</p>
+        </div>
+        <div class="chips">
+          <div class="chip box"><span class="k">TIME</span><span class="v">20:30–20:50<small>交流会</small></span></div>
+          <div class="chip box"><span class="k">PLACE</span><span class="v"><span style="white-space:nowrap">KIBINOVE 1階</span><small>会場内</small></span></div>
+          <div class="chip box wide"><span class="k">JOIN</span><span class="v">交流タイムからの参加もOK<small>途中参加・途中退出は自由です</small></span></div>
+          <div class="chip box wide"><span class="k">STYLE</span><span class="v">仮装のまま、気軽に<small>学長とフラットに話せる場です</small></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. 参加方法 -->
+  <section id="entry" class="tone" data-deco="entry">
+    <svg class="tone-wave" viewBox="0 0 1440 35" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22C240 2 480 0 720 16S1200 34 1440 10V35H0Z" fill="#fffaf3"/></svg>
+    <div class="wrap">
+      <div class="head">
+        <span class="script reveal">Entry</span>
+        <h2 class="split">参加方法</h2>
+      </div>
+      <div class="panel entry box">
+        <p class="ended-note"><span class="ended-pill">THANK YOU!</span><span>本イベントは10月28日(水)に終了しました。たくさんのご来場ありがとうございました！</span></p>
+        <p class="big">申込<em>不要</em>！<br>当日、会場へ！</p>
+        <p>事前の申し込みはいりません！当日、KIBINOVE 1階へ直接どうぞ！</p>
+        <div class="entry-dresscode">
+          <h3>ドレスコード：仮装必須</h3>
+          <p>参加には仮装が必要！帽子やマントなど、小物だけの仮装でもOK！<br>運営によるコスプレアイテムの貸し出しもあります（数に限りがあります）。</p>
+        </div>
+        <ul class="entry-list">
+          <li><span>申込</span><span>不要（当日参加OK）</span></li>
+          <li><span>参加費</span><span>無料</span></li>
+          <li><span>対象</span><span>どなたでも（主に岡山大学の学生）</span></li>
+          <li><span>参加条件</span><span><strong>仮装必須</strong>（ハロウィン）</span></li>
+          <li><span>途中参加</span><span>途中参加・途中退出OK</span></li>
+        </ul>
+        <a class="btn btn-line" href="mailto:pgjy1ruf@s.okayama-u.ac.jp?subject=%E3%80%90HALLOWEEN%20PARTY%E3%80%91%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B">メールで問い合わせる<svg class="arr" aria-hidden="true"><use href="#i-arr"/></svg></a>
+        <p class="contact">お問い合わせ：pgjy1ruf@s.okayama-u.ac.jp</p>
+      </div>
+    </div>
+  </section>
+
   <!-- 当日の様子（集合写真） -->
   <section id="report" aria-labelledby="report-title">
+    <svg class="tone-wave" viewBox="0 0 1440 35" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22C240 2 480 0 720 16S1200 34 1440 10V35H0Z" fill="#fbf6ee"/></svg>
     <div class="wrap">
       <div class="head">
         <span class="script reveal">Event Report</span>
@@ -936,210 +1171,6 @@
     </div>
   </section>
 
-  <!-- 2. このイベントのひとこと -->
-  <section id="concept" data-deco="concept">
-    <svg class="tone-wave" viewBox="0 0 1440 35" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22C240 2 480 0 720 16S1200 34 1440 10V35H0Z" fill="#fbf6ee"/></svg>
-    <div class="wrap">
-      <div class="about-grid">
-        <div class="about-label reveal">
-          <span class="script">About</span>
-          <h2>このイベントの<br>ひとこと<svg aria-hidden="true"><use href="#c-pk"/></svg></h2>
-        </div>
-        <div class="vline"></div>
-        <div class="about-main">
-          <h3 class="split"><span class="u">学生の悩みを、</span><br><span class="u">解決策とセットで学長へ！</span></h3>
-          <p class="reveal">ハロウィンの夜に、サークル・団体の代表と那須学長が、肩の力を抜いて語り合う場！不満で終わらせず、自分たちで考えた解決策と大学に求める協力をセットで届けよう！</p>
-        </div>
-        <div class="polaroids reveal">
-          <figure class="pol p1" style="margin:0"><img src="images/polaroid-house.png" alt="満月の夜の洋館とジャック・オー・ランタンのイラスト" width="360" height="360" loading="lazy" decoding="async"></figure>
-          <figure class="pol p2" style="margin:0"><img class="president-portrait" src="images/president-waving.jpg" alt="手を振る那須学長のイラスト" width="1724" height="2362" loading="lazy" decoding="async"></figure>
-          <span class="script">Trick or<br>Treat!</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. 3つの狙い -->
-  <section id="purpose" class="tone" data-deco="purpose">
-    <svg class="tone-wave" viewBox="0 0 1440 35" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22C240 2 480 0 720 16S1200 34 1440 10V35H0Z" fill="#fffaf3"/></svg>
-    <div class="wrap">
-      <div class="head">
-        <span class="script reveal">Purpose</span>
-        <h2 class="split">このイベントの<span class="big">3</span>つの狙い</h2>
-      </div>
-      <div class="aims">
-        <article class="aim box">
-          <div class="ic"><svg viewBox="0 0 44 44" fill="none" stroke="#3b3159" stroke-width="2" stroke-linejoin="round"><path d="M22 6C12 6 4 12.5 4 20.5c0 4.5 2.5 8.5 6.4 11.2L8.5 39l8.8-4.5c1.5.3 3.1.5 4.7.5 10 0 18-6.5 18-14.5S32 6 22 6z"/><circle cx="14.5" cy="20.5" r="1.8" fill="#3b3159"/><circle cx="22" cy="20.5" r="1.8" fill="#3b3159"/><circle cx="29.5" cy="20.5" r="1.8" fill="#3b3159"/></svg></div>
-          <div class="num">01</div>
-          <h3>現場の声を直接届ける</h3>
-          <p>サークル・団体が日頃感じている悩みを、学長へ直接伝える機会！</p>
-        </article>
-        <article class="aim box">
-          <div class="ic"><svg viewBox="0 0 44 44" fill="none" stroke="#3b3159" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 8a11 11 0 0 0-6.4 20c1.1.8 1.7 2 1.7 3.4V33h9.4v-1.6c0-1.4.6-2.6 1.7-3.4A11 11 0 0 0 22 8z"/><path d="M17.5 37h9M19 41h6M22 2v2.5M9 7l1.8 1.8M35 7l-1.8 1.8M4 19h2.5M37.5 19H40"/></svg></div>
-          <div class="num">02</div>
-          <h3>解決策とセットで提案</h3>
-          <p>不満で終わらせない！自分たちで考えた解決策を添えて提案！</p>
-        </article>
-        <article class="aim box">
-          <div class="ic"><svg viewBox="0 0 44 44" fill="none" stroke="#3b3159" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="14" r="5.5"/><path d="M12 34c0-6 4.5-10 10-10s10 4 10 10z"/><circle cx="10" cy="18" r="4"/><path d="M3 32c0-4 2.6-7 6.5-7 1.4 0 2.6.3 3.6.9"/><circle cx="34" cy="18" r="4"/><path d="M41 32c0-4-2.6-7-6.5-7-1.4 0-2.6.3-3.6.9"/></svg></div>
-          <div class="num">03</div>
-          <h3>ハロウィンで距離を縮める</h3>
-          <p>仮装で集まる非日常の場で、学長と学生の距離がぐっと近づく！</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. 開催概要 ＋ 当日の流れ -->
-  <section data-deco="duo1">
-    <svg class="tone-wave" viewBox="0 0 1440 35" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22C240 2 480 0 720 16S1200 34 1440 10V35H0Z" fill="#fbf6ee"/></svg>
-    <div class="wrap">
-      <div class="duo">
-        <div id="overview">
-          <div class="head">
-            <span class="script reveal">Overview</span>
-            <h2 class="split">開催概要</h2>
-          </div>
-          <dl class="panel ov box">
-            <div><dt>名称</dt><dd>那須学長と語る HALLOWEEN PARTY</dd></div>
-            <div><dt>日時</dt><dd>2026年10月28日（水）18:30〜21:00<br><small>21:00〜 写真撮影・片付け<br>途中参加・途中退出OK</small></dd></div>
-            <div><dt>会場</dt><dd>岡山大学 KIBINOVE 1階<small>〒700-8530 岡山県岡山市北区津島中3-1-1<br><a href="https://www.orsd.okayama-u.ac.jp/kigyo/kibinove/" target="_blank" rel="noopener">会場へのアクセス（岡山大学） ↗</a></small></dd></div>
-            <div><dt>対象</dt><dd>どなたでも参加できます<br><small>主に岡山大学の学生を想定しています</small></dd></div>
-            <div><dt>参加費</dt><dd>無料（申込不要）</dd></div>
-            <div><dt>服装</dt><dd><strong>仮装必須</strong>（ドレスコード：ハロウィン）<br><small>帽子やマントなど、小物を使った仮装でも参加できます<br>運営によるコスプレアイテムの貸し出しもあります（数に限りがあります）。</small></dd></div>
-            <div><dt>主催</dt><dd>桃下村塾／岡山大学スタートアップ・ベンチャー創出本部</dd></div>
-            <div><dt>共催</dt><dd>RAC、JumpingCats、WIZARDS、ウエイトトレーニング部、コーヒーサークルゆげ、岡山大学祭実行委員会、NaXProject、岡大メシ、編入生の集い</dd></div>
-          </dl>
-        </div>
-        <div id="program">
-          <div class="head">
-            <span class="script reveal">Program</span>
-            <h2><span class="split">当日の流れ</span><span class="note reveal">確定タイムテーブル</span></h2>
-          </div>
-          <ol class="panel tl box">
-            <li class="reveal"><div class="time"><time datetime="2026-10-28T18:30:00+09:00">18:30</time><span class="time-end">〜<time datetime="2026-10-28T18:45:00+09:00">18:45</time></span></div><div><h3>開場・受付</h3><p>受付を済ませてご着席ください。</p></div></li>
-            <li class="reveal"><div class="time"><time datetime="2026-10-28T18:45:00+09:00">18:45</time><span class="time-end">〜<time datetime="2026-10-28T18:50:00+09:00">18:50</time></span></div><div><h3>開会</h3><p>ハロウィンパーティーの開会です。</p></div></li>
-            <li class="reveal"><div class="time"><time datetime="2026-10-28T18:50:00+09:00">18:50</time><span class="time-end">〜<time datetime="2026-10-28T19:15:00+09:00">19:15</time></span></div><div><h3>那須学長ご挨拶・ご講演</h3><p>那須学長によるご挨拶・ご講演。</p></div></li>
-            <li class="reveal"><div class="time"><time datetime="2026-10-28T19:15:00+09:00">19:15</time><span class="time-end">〜<time datetime="2026-10-28T20:30:00+09:00">20:30</time></span></div><div><h3>学生による発表</h3><p>各団体の学生が悩みと解決策を発表します。</p></div></li>
-            <li class="reveal"><div class="time"><time datetime="2026-10-28T20:30:00+09:00">20:30</time><span class="time-end">〜<time datetime="2026-10-28T20:50:00+09:00">20:50</time></span></div><div><h3>交流会</h3><p>学年・学部・サークルの垣根を越えて交流しましょう！</p></div></li>
-            <li class="reveal"><div class="time"><time datetime="2026-10-28T20:50:00+09:00">20:50</time><span class="time-end">〜<time datetime="2026-10-28T21:00:00+09:00">21:00</time></span></div><div><h3>表彰・閉会</h3><p>仮装大賞・学長賞の表彰と閉会。</p></div></li>
-            <li class="reveal"><div class="time"><time datetime="2026-10-28T21:00:00+09:00">21:00</time><span class="time-end">〜</span></div><div><h3>写真撮影・片付け</h3><p>記念撮影のあと、会場の片付けを行います。</p></div></li>
-          </ol>
-          <nav class="people-links" aria-label="イベントに関わる人たち">
-            <a href="groups/">発表団体の紹介を見る →</a>
-            <a href="staff/">スタッフ一覧を見る →</a>
-          </nav>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. 発表の進め方 ＋ ハロウィンの演出 -->
-  <section class="tone" data-deco="duo2">
-    <svg class="tone-wave" viewBox="0 0 1440 35" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22C240 2 480 0 720 16S1200 34 1440 10V35H0Z" fill="#fffaf3"/></svg>
-    <div class="wrap">
-      <div class="duo">
-        <div id="format">
-          <div class="head">
-            <span class="script reveal">Format</span>
-            <h2 class="split">発表の進め方</h2>
-          </div>
-          <div class="steps">
-            <article class="step box">
-              <div class="top"><svg viewBox="0 0 30 30"><path d="M15 3C8.4 3 3 7.4 3 12.8c0 3 1.7 5.7 4.3 7.5L6 25l5.9-3c1 .2 2 .3 3.1.3 6.6 0 12-4.4 12-9.8S21.6 3 15 3z" fill="#f5893a"/><circle cx="10" cy="13" r="1.4" fill="#fff"/><circle cx="15" cy="13" r="1.4" fill="#fff"/><circle cx="20" cy="13" r="1.4" fill="#fff"/></svg><div><div class="label">STEP 1</div><h3>悩み</h3></div></div>
-              <p>いま困っていることを、具体的な場面とあわせて！</p>
-            </article>
-            <article class="step box">
-              <div class="top"><svg viewBox="0 0 30 30" fill="none" stroke="#f5893a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4a8 8 0 0 0-4.7 14.5c.8.6 1.2 1.4 1.2 2.4V22h7v-1.1c0-1 .4-1.8 1.2-2.4A8 8 0 0 0 15 4z"/><path d="M12 25.5h6"/></svg><div><div class="label">STEP 2</div><h3>解決策</h3></div></div>
-              <p>自分たちで考えた案と、必要な協力！</p>
-            </article>
-            <article class="step box">
-              <div class="top"><svg viewBox="0 0 30 30"><circle cx="15" cy="10" r="5.5" fill="#f5893a"/><path d="M5 27c0-6 4.5-10 10-10s10 4 10 10z" fill="#f5893a"/></svg><div><div class="label">STEP 3</div><h3>学長へのお願い</h3></div></div>
-              <p>大学にしてほしい後押しを、学長に直接相談！</p>
-            </article>
-          </div>
-          <div class="pills reveal">
-            <span class="pill"><b>持ち時間</b>4分／団体（予定）</span>
-          </div>
-        </div>
-        <div id="halloween">
-          <div class="head">
-            <span class="script reveal">Halloween</span>
-            <h2 class="split">ハロウィンの演出</h2>
-          </div>
-          <div class="hw-row">
-            <article class="hw box">
-              <div class="ic"><svg viewBox="0 0 42 42"><path d="M8 32L22 4l2 9 9 19z" fill="#3b3159"/><ellipse cx="21" cy="33" rx="19" ry="5" fill="#3b3159"/><rect x="12" y="25" width="19" height="4" fill="#8a6cd0"/></svg></div>
-              <h3>ドレスコード<br>仮装必須</h3>
-              <p>参加には仮装が必須！帽子やマントなど、小物だけの仮装でもOK！<br>運営によるコスプレアイテムの貸し出しもあります（数に限りがあります）。</p>
-            </article>
-            <article class="hw box">
-              <div class="ic"><svg aria-hidden="true"><use href="#c-pk"/></svg></div>
-              <h3>会場装飾</h3>
-              <p>KIBINOVE 1階が、かぼちゃ・クモの巣・照明でハロウィン仕様に！</p>
-            </article>
-            <article class="hw box">
-              <div class="ic"><img src="images/president-nodding.png" alt="" width="1280" height="1280" loading="lazy" decoding="async"></div>
-              <h3>学長キャラクター</h3>
-              <p>那須学長のイラストが、チラシや告知に登場！</p>
-            </article>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. レセプションエリア -->
-  <section id="reception" data-deco="reception">
-    <svg class="tone-wave" viewBox="0 0 1440 35" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22C240 2 480 0 720 16S1200 34 1440 10V35H0Z" fill="#fbf6ee"/></svg>
-    <div class="wrap">
-      <div class="head">
-        <span class="script reveal">Reception Area</span>
-        <h2 class="split">レセプションエリア</h2>
-      </div>
-      <div class="panel rc box">
-        <div>
-          <p class="big">発表のあとは、<br>学長を囲んで語り合う時間！</p>
-          <p>発表した団体も、聞きに来た人も、ここでは同じテーブル！発表の続きを話したり、気になった団体に声をかけたり、学長に直接質問したり。ハロウィンの夜を自由に楽しもう！</p>
-        </div>
-        <div class="chips">
-          <div class="chip box"><span class="k">TIME</span><span class="v">20:30–20:50<small>交流会</small></span></div>
-          <div class="chip box"><span class="k">PLACE</span><span class="v"><span style="white-space:nowrap">KIBINOVE 1階</span><small>会場内</small></span></div>
-          <div class="chip box wide"><span class="k">JOIN</span><span class="v">交流タイムからの参加もOK<small>途中参加・途中退出は自由です</small></span></div>
-          <div class="chip box wide"><span class="k">STYLE</span><span class="v">仮装のまま、気軽に<small>学長とフラットに話せる場です</small></span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. 参加方法 -->
-  <section id="entry" class="tone" data-deco="entry">
-    <svg class="tone-wave" viewBox="0 0 1440 35" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22C240 2 480 0 720 16S1200 34 1440 10V35H0Z" fill="#fffaf3"/></svg>
-    <div class="wrap">
-      <div class="head">
-        <span class="script reveal">Entry</span>
-        <h2 class="split">参加方法</h2>
-      </div>
-      <div class="panel entry box">
-        <p class="big">申込<em>不要</em>！<br>当日、会場へ！</p>
-        <p>事前の申し込みはいりません！当日、KIBINOVE 1階へ直接どうぞ！</p>
-        <div class="entry-dresscode">
-          <h3>ドレスコード：仮装必須</h3>
-          <p>参加には仮装が必要！帽子やマントなど、小物だけの仮装でもOK！<br>運営によるコスプレアイテムの貸し出しもあります（数に限りがあります）。</p>
-        </div>
-        <ul class="entry-list">
-          <li><span>申込</span><span>不要（当日参加OK）</span></li>
-          <li><span>参加費</span><span>無料</span></li>
-          <li><span>対象</span><span>どなたでも（主に岡山大学の学生）</span></li>
-          <li><span>参加条件</span><span><strong>仮装必須</strong>（ハロウィン）</span></li>
-          <li><span>途中参加</span><span>途中参加・途中退出OK</span></li>
-        </ul>
-        <a class="btn btn-line" href="mailto:pgjy1ruf@s.okayama-u.ac.jp?subject=%E3%80%90HALLOWEEN%20PARTY%E3%80%91%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B">メールで問い合わせる<svg class="arr" aria-hidden="true"><use href="#i-arr"/></svg></a>
-        <p class="contact">お問い合わせ：pgjy1ruf@s.okayama-u.ac.jp</p>
-      </div>
-    </div>
-  </section>
-
   <!-- 8. FAQ -->
   <section id="faq" data-deco="faq">
     <svg class="tone-wave" viewBox="0 0 1440 35" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22C240 2 480 0 720 16S1200 34 1440 10V35H0Z" fill="#fbf6ee"/></svg>
@@ -1148,6 +1179,7 @@
         <span class="script reveal">FAQ</span>
         <h2 class="split">よくある質問</h2>
       </div>
+      <p class="ended-note reveal"><span class="ended-pill">THANK YOU!</span><span>本イベントは10月28日(水)に終了しました。たくさんのご来場ありがとうございました！</span></p>
       <div class="faq">
         <details class="reveal">
           <summary>申し込みは必要ですか？</summary>
