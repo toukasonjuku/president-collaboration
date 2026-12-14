@@ -4,27 +4,28 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
-  margin-bottom: 28px;
 }
 .staff-role {
-  padding: 20px 24px;
+  padding: 20px clamp(14px, 3vw, 24px);
   border-top: 4px solid var(--orange);
   border-radius: 16px;
   background: #fff;
   box-shadow: 0 8px 24px #2b24530c;
 }
-.staff-role h2 { margin: 0 0 4px; color: var(--muted); font-size: 15px; }
-.staff-role p { margin: 0; color: var(--navy); font-size: 22px; font-weight: 900; }
+.staff-role-label { margin: 0; color: var(--muted); font-size: 14px; font-weight: 700; }
+.staff-role h2 { margin: 4px 0; color: var(--navy); font-size: clamp(22px, 3vw, 29px); }
+.staff-member-meta { margin: 0; color: var(--ink); font-size: 14px; font-weight: 700; }
+.staff-team { margin-top: clamp(32px, 5vw, 52px); }
+.staff-team h2 { margin: 0 0 16px; color: var(--navy); }
 .staff-photo {
   margin: 0;
   max-width: 860px;
-  padding: 10px 10px 14px;
+  padding: 10px;
   border-radius: 18px;
   background: #fff;
   box-shadow: 0 8px 24px #2b24530c;
 }
 .staff-photo img { width: 100%; height: auto; border-radius: 12px; }
-.staff-photo figcaption { margin-top: 10px; text-align: center; color: var(--muted); font-size: 14px; }
 .staff-links { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 24px; font-weight: 700; }
 .staff-links a { text-underline-offset: 4px; }
 
