@@ -1,35 +1,74 @@
-.staff-main { padding-block: 56px 72px; }
-.staff-lead { color: var(--muted); margin: 0 0 24px; }
+.staff-main { padding-block: 64px 80px; }
+.staff-intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 40px; }
+.staff-intro h1 { margin-bottom: 14px; }
+.staff-intro > img { flex: none; width: clamp(150px, 26vw, 290px); height: auto; margin-bottom: -18px; }
+.staff-lead { color: var(--muted); margin: 0; }
 .staff-roles {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  gap: 20px;
 }
 .staff-role {
-  padding: 20px clamp(14px, 3vw, 24px);
-  border-top: 4px solid var(--orange);
-  border-radius: 16px;
+  --c: #ffd2a6;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px clamp(12px, 2vw, 20px);
+  border: 7px solid var(--c);
+  border-radius: 24px;
   background: #fff;
-  box-shadow: 0 8px 24px #2b24530c;
+  box-shadow: 0 12px 26px #2b245318;
 }
-.staff-role-label { margin: 0; color: var(--muted); font-size: 14px; font-weight: 700; }
-.staff-role h2 { margin: 4px 0; color: var(--navy); font-size: clamp(22px, 3vw, 29px); }
+.staff-role:nth-child(2) { --c: #d8c8fb; }
+.staff-role:nth-child(3) { --c: #ffc6dc; }
+.staff-role > img {
+  flex: none;
+  width: 74px;
+  height: 74px;
+  margin: -44px 0 -4px -6px;
+  object-fit: contain;
+  rotate: -8deg;
+  filter: drop-shadow(0 5px 6px #2b245338);
+  transition: transform .3s cubic-bezier(.2, 1.4, .4, 1);
+}
+.staff-role:hover > img { transform: translateY(-6px) rotate(14deg); }
+.staff-role > div { min-width: 0; }
+.staff-role-label { margin: 0; color: #5b4188; font-size: 14px; font-weight: 700; }
+.staff-role h2 { margin: 2px 0; color: var(--navy); font-size: clamp(21px, 2.3vw, 26px); }
+.staff-nick { display: inline-block; font-size: .7em; white-space: nowrap; }
 .staff-member-meta { margin: 0; color: var(--ink); font-size: 14px; font-weight: 700; }
-.staff-team { margin-top: clamp(32px, 5vw, 52px); }
-.staff-team h2 { margin: 0 0 16px; color: var(--navy); }
+.staff-team { margin-top: clamp(44px, 6vw, 68px); }
+.staff-team h2 { margin: 0 0 30px; color: var(--navy); text-align: center; }
+/* マスキングテープで貼った集合写真 */
 .staff-photo {
-  margin: 0;
-  max-width: 860px;
-  padding: 10px;
-  border-radius: 18px;
+  position: relative;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 14px 14px 34px;
   background: #fff;
-  box-shadow: 0 8px 24px #2b24530c;
+  box-shadow: 0 14px 32px #2b245326;
+  rotate: -1deg;
 }
-.staff-photo img { width: 100%; height: auto; border-radius: 12px; }
-.staff-links { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 24px; font-weight: 700; }
-.staff-links a { text-underline-offset: 4px; }
+.staff-photo::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -18px;
+  width: 150px;
+  height: 36px;
+  translate: -50% 0;
+  rotate: -2deg;
+  background: repeating-linear-gradient(115deg, #f5893ad9 0 12px, #ffc07ad9 12px 24px);
+  box-shadow: 0 2px 4px #2b245324;
+}
+.staff-photo img { width: 100%; height: auto; }
+.staff-main .go-links { margin-top: 64px; }
 
+@media (max-width: 860px) { .staff-roles { grid-template-columns: 1fr; gap: 26px; } }
 @media (max-width: 599px) {
-  .staff-main { padding-block: 36px 56px; }
-  .staff-roles { grid-template-columns: 1fr; gap: 12px; }
+  .staff-main { padding-block: 56px 64px; }
+  .staff-intro { position: relative; margin-bottom: 36px; }
+  .staff-intro > img { position: absolute; right: -6px; top: -14px; width: 128px; margin: 0; }
+  .staff-photo { padding: 8px 8px 22px; }
 }
+@media (prefers-reduced-motion: reduce) { .staff-role > img { transition: none; } }

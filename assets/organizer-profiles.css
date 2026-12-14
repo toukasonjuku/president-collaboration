@@ -14,3 +14,4 @@
   height: auto;
   border-radius: 12px;
 }
+.organizer-nick { display: inline-block; font-size: .72em; white-space: nowrap; }

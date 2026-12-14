@@ -142,10 +142,28 @@
   .bob { animation: bob var(--t, 5s) ease-in-out infinite alternate; }
   @keyframes bob { from { transform: translateY(-6px) rotate(var(--r, 0deg)); } to { transform: translateY(6px) rotate(calc(var(--r, 0deg) + 5deg)); } }
   @media (max-width: 759px) { .deco.pc { display: none; } }
+  /* 左右に余白がない幅では、本文の横に置くお菓子を出さない */
+  @media (max-width: 1239px) { .deco.pc:not(.edge) { display: none; } }
+  /* 境目のお菓子は、押すと小さなお菓子がはじける */
+  .deco.edge { pointer-events: auto; cursor: pointer; }
+  .deco.edge:hover { scale: 1.12; }
+  .deco { transition: scale .25s cubic-bezier(.2, 1.4, .4, 1); }
+  .deco.pop { scale: .8; }
+  .crumb { position: absolute; z-index: 12; pointer-events: none; border-radius: 4px; animation: crumb .9s cubic-bezier(.15, .7, .4, 1) forwards; }
+  @keyframes crumb { to { transform: translate(var(--dx), var(--dy)) rotate(var(--spin)); opacity: 0; } }
+  /* 交互の背景と波線の境目 */
+  .tone {
+    background:
+      linear-gradient(rgba(255, 250, 243, .93), rgba(255, 250, 243, .93)),
+      url("images/newspaper.webp") 240px 130px / 720px auto repeat,
+      #fffaf3;
+  }
+  .tone-wave { position: absolute; left: 0; top: -34px; width: 100%; height: 35px; pointer-events: none; }
+  .nb { display: inline-block; }
   /* ---------- Hero ---------- */
   .hero {
     position: relative; z-index: 3; color: #fff;
-    padding-top: clamp(24px, 5vw, 64px);
+    padding-top: clamp(40px, 5vw, 64px);
     background:
       radial-gradient(ellipse 60% 50% at 78% 45%, rgba(120, 90, 200, .35), transparent 70%),
       radial-gradient(circle at 10% 10%, rgba(255, 255, 255, .06), transparent 30%),
@@ -329,7 +347,7 @@
     .bob, .float, .confetti i, .hero h1 .en .ln, .o-pk .lit { animation: none !important; }
     .sparks { display: none; }
     .confetti { display: none; }
-    .btn { transition: none; }
+    .btn, .deco { transition: none; }
   }
   .partner-links a { text-decoration:underline; text-underline-offset:4px; }
   /* About */
@@ -354,7 +372,7 @@
   /* Purpose */
   .aims { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr; gap: 28px; }
   @media (min-width: 900px) { .aims { grid-template-columns: repeat(3, 1fr); gap: 0; } }
-  .aim { display: grid; grid-template-columns: 84px 1fr; column-gap: 20px; align-items: start; }
+  .aim { display: grid; grid-template-columns: 84px 1fr; column-gap: 20px; align-items: start; align-content: start; }
   @media (min-width: 900px) { .aim { padding: 6px 32px; border-left: 1px solid var(--line); } .aim:first-child { border-left: 0; padding-left: 0; } }
   .aim .ic { width: 84px; height: 84px; border-radius: 50%; background: var(--peach); display: grid; place-items: center; grid-row: span 3; }
   .aim .ic svg { width: 44px; height: 44px; }
@@ -365,42 +383,136 @@
   /* 当日の様子（集合写真）→ /report/ への導線 */
   .report-teaser { display: grid; gap: 28px; align-items: center; }
   @media (min-width: 860px) { .report-teaser { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 40px; } }
-  .report-photo { margin: 0; padding: 12px 12px 16px; transform: rotate(-1.2deg); }
+  .report-photo-wrap { position: relative; }
+  .report-photo { margin: 0; padding: 12px 12px 16px; rotate: -1.2deg; }
   .report-photo img { width: 100%; height: auto; border-radius: 14px; }
   .report-photo figcaption { margin-top: 10px; text-align: center; font-size: 14px; font-weight: 700; color: var(--navy); }
   .report-text h3 { margin: 0 0 12px; font-size: clamp(20px, 4.6vw, 26px); line-height: 1.6; color: var(--navy); }
   .report-text p { margin: 0 0 22px; color: var(--muted); word-break: normal; line-break: normal; }
   @media (max-width: 599px) { .report-text .btn { width: 100%; padding: 0 18px; font-size: 15px; letter-spacing: .04em; } }
-  .overview-band { background: rgba(255, 250, 243, .68); }
-  .report-points { list-style: none; margin: 0 0 22px; padding: 0; display: grid; gap: 10px; }
+  /* 写真の角に貼る参加者数のシール */
+  .sticker {
+    position: absolute; z-index: 5; right: -6px; top: -34px; width: 116px; height: 116px; margin: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 2l8 8 11-5 5 11 12-1 1 12 11 4-3 12 8 8-8 8 3 11-11 5-1 12-12-1-5 11-11-5-8 8-8-8-11 5-5-11-12 1-1-12-11-5 3-11-8-8 8-8-3-12 11-4 1-12 12 1 5-11 11 5z' fill='%23f5893a' stroke='%23fff' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+    color: var(--navy); font-size: 12px; font-weight: 900; line-height: 1.25; rotate: 10deg; filter: drop-shadow(0 6px 8px rgba(43, 36, 83, .28));
+  }
+  .sticker b { font-family: "Fredoka", sans-serif; font-size: 36px; line-height: 1; letter-spacing: 0; }
+  @media (max-width: 599px) { .sticker { width: 96px; height: 96px; top: -42px; font-size: 11px; } .sticker b { font-size: 29px; } }
+  .report-points { list-style: none; margin: 0 0 26px; padding: 0; display: grid; gap: 14px 12px; }
+  @media (min-width: 560px) and (max-width: 859px) { .report-points { grid-template-columns: 1fr 1fr; } }
   .report-points a {
-    display: flex; align-items: center; gap: 12px; padding: 10px 14px;
-    background: #fff; border: 1px solid var(--line); border-radius: 14px;
-    color: var(--navy); font-size: 15px; font-weight: 700; text-decoration: none;
+    --c: #ffe0ec; --cd: #e07ba4;
+    display: flex; align-items: center; gap: 12px; height: 100%; padding: 6px 16px 6px 8px;
+    background: var(--c); border: 2.5px solid #fff; border-radius: 18px;
+    box-shadow: 0 4px 0 var(--cd), 0 8px 16px rgba(43, 36, 83, .12);
+    color: var(--navy); font-size: 15px; font-weight: 900; line-height: 1.5; letter-spacing: .01em; text-decoration: none;
+    transition: transform .12s, box-shadow .12s;
   }
-  .report-points a:hover, .explore-links a:hover { border-color: var(--orange-d); }
-  .report-points img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; flex: none; }
-  .report-points a span:last-child { margin-left: auto; }
+  .report-points li:nth-child(2) a { --c: #ffefbd; --cd: #d3a23a; }
+  .report-points li:nth-child(3) a { --c: #e9ddff; --cd: #9f83d6; }
+  .report-points li:nth-child(4) a { --c: #d3f3e8; --cd: #5aa894; }
+  .report-points a:hover { transform: translateY(2px); box-shadow: 0 2px 0 var(--cd), 0 6px 12px rgba(43, 36, 83, .12); }
+  .report-points img { width: 50px; height: 50px; border: 2.5px solid #fff; border-radius: 50%; object-fit: cover; object-position: center 25%; flex: none; }
+  .report-points a > span { flex: 1; min-width: 0; }
+  .report-points a::after { content: "→"; flex: none; font-weight: 900; transition: transform .15s; }
+  .report-points a:hover::after { transform: translateX(3px); }
   .home-section-lead { max-width: 70ch; margin: 8px 0 0; color: var(--muted); word-break: normal; }
-  .home-board-photos { display: grid; gap: 20px; }
+
+  /* 学長・理事ミーティング：マスキングテープで貼った写真 */
+  .home-board-photos { position: relative; z-index: 2; display: grid; gap: 34px 36px; margin-top: 46px; }
   @media (min-width: 640px) { .home-board-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .home-board-photos figure { margin: 0; padding: 12px; }
-  .home-board-photos img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 58%; border-radius: 13px; }
-  .home-board-photos figcaption { padding: 8px 4px 0; font-size: 14px; font-weight: 700; }
-  .home-section-link { display: inline-block; margin-top: 20px; color: var(--navy); font-weight: 700; text-underline-offset: 4px; }
-  .home-organizers { padding: clamp(20px, 4vw, 32px); }
-  .home-organizers > p { margin: 16px 0 0; word-break: normal; }
-  .home-organizer-grid { display: grid; gap: 16px; margin-top: 16px; }
-  @media (min-width: 640px) { .home-organizer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .home-organizer-grid .panel { padding: 18px 22px; }
-  .home-organizer-grid .organizer-profile h3 { font-size: clamp(20px, 2.5vw, 24px); }
-  .explore-links { display: grid; gap: 14px; margin-top: 28px; }
-  @media (min-width: 600px) { .explore-links { grid-template-columns: 1fr 1fr; } }
-  .explore-links a {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    padding: 16px 20px; background: #fff; border: 1px solid var(--line); border-radius: 14px;
-    color: var(--navy); font-weight: 700; text-decoration: none;
+  .snap { position: relative; height: 100%; margin: 0; padding: 12px 12px 16px; background: #fff; box-shadow: 0 12px 26px rgba(43, 36, 83, .16); rotate: -1.4deg; transition: rotate .3s; }
+  .box:nth-child(2) > .snap { rotate: 1.4deg; }
+  .snap:hover, .box:nth-child(2) > .snap:hover { rotate: 0deg; }
+  .snap::before {
+    content: ""; position: absolute; z-index: 2; left: 50%; top: -16px; width: 128px; height: 32px; translate: -50% 0; rotate: -3deg;
+    background: repeating-linear-gradient(115deg, #f5893ad9 0 12px, #ffc07ad9 12px 24px); box-shadow: 0 2px 4px rgba(43, 36, 83, .14);
   }
+  .box:nth-child(2) > .snap::before { rotate: 3deg; background: repeating-linear-gradient(115deg, #9f83d6d9 0 12px, #cdb8f3d9 12px 24px); }
+  .snap img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: center 58%; }
+  .snap figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 12px 4px 0; font-size: 15px; font-weight: 700; line-height: 1.6; word-break: normal; }
+  .snap figcaption b { padding: 2px 12px; border-radius: 999px; background: var(--navy); color: #ffd97d; font-size: 13px; }
+
+  /* 主催者コメント：おたよりを切り替えて全文を読む */
+  .nick { display: inline-block; white-space: nowrap; }
+  .letter-tabs { position: relative; z-index: 3; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: end; padding: 0 18px; }
+  .letter-tabs[hidden] { display: none; }
+  .letter-tab {
+    --c: #ffd2a6;
+    display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 68px; margin: 0; padding: 8px 10px;
+    border: 0; border-radius: 22px 22px 0 0; background: var(--c); color: var(--navy);
+    font: inherit; line-height: 1.4; text-align: left; cursor: pointer; opacity: .92;
+    box-shadow: inset 0 -8px 10px -8px rgba(43, 36, 83, .3);
+    transition: min-height .2s cubic-bezier(.2, 1.4, .4, 1), opacity .15s;
+  }
+  .letter-tab:nth-child(2) { --c: #d8c8fb; }
+  .letter-tab:nth-child(3) { --c: #ffc6dc; }
+  .letter-tab:hover { min-height: 74px; opacity: 1; }
+  .letter-tab[aria-selected="true"] { min-height: 84px; opacity: 1; box-shadow: none; cursor: default; }
+  .letter-tab img { flex: none; width: 60px; height: 60px; margin-block: -6px; translate: 0 -16px; object-fit: contain; rotate: -8deg; filter: drop-shadow(0 4px 5px rgba(43, 36, 83, .25)); transition: scale .2s; }
+  .letter-tab[aria-selected="true"] img { scale: 1.25; }
+  .letter-tab small { display: block; font-size: 12px; font-weight: 700; }
+  .letter-tab b { display: block; font-size: 17px; font-weight: 900; letter-spacing: .02em; }
+  .letter-tab:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+  .letters { position: relative; z-index: 2; display: grid; gap: 20px; }
+  .letter {
+    --c: #ffd2a6;
+    display: grid; align-content: start; gap: 18px; min-width: 0; padding: 30px 32px 32px;
+    border: 8px solid var(--c); border-radius: 26px; background: #fff; box-shadow: 0 14px 34px rgba(43, 36, 83, .14);
+  }
+  .letter-soncho { --c: #d8c8fb; }
+  .letter-harukaze { --c: #ffc6dc; }
+  /* 選んだ人だけを出し、枠の高さもその人の文章に合わせる */
+  .letters.tabbed .letter:not(.on) { display: none; }
+  .letters.tabbed .letter.on { animation: letter-in .4s cubic-bezier(.2, 1.2, .4, 1); }
+  @keyframes letter-in { from { opacity: 0; transform: translateY(12px) rotate(-.6deg); } }
+  .letter-who h3 { margin: 2px 0; font-size: 25px; font-weight: 900; line-height: 1.4; color: var(--navy); }
+  .letter-who .nick { font-size: .72em; }
+  .letter-who .organizer-role { margin: 0; color: #5b4188; font-size: 14px; font-weight: 900; }
+  .letter-who .organizer-meta { margin: 0; font-size: 14px; font-weight: 700; }
+  .letter-photo { display: grid; place-items: center; padding: 8px 8px 22px; background: #fff; box-shadow: 0 8px 20px rgba(43, 36, 83, .2); rotate: -3deg; }
+  .letter-photo img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: center 35%; }
+  .letter-photo .letter-sweet { padding: 16%; object-fit: contain; background: var(--c); }
+  .letter-text { min-width: 0; }
+  .letter-text p { margin: 0 0 .9em; font-size: 14.5px; line-height: 1.85; letter-spacing: .02em; word-break: normal; overflow-wrap: anywhere; }
+  .letter-pager { display: none; }
+  .letter-soon { text-align: center; text-wrap: balance; }
+  .letter-soon .script { margin: 12px 0 22px; font-size: 44px; }
+  @media (min-width: 760px) {
+    .letter { grid-template-columns: 204px minmax(0, 1fr); gap: 28px; }
+    .letter-photo { width: 176px; margin-bottom: 18px; }
+    .letter-who h3 { font-size: 22px; letter-spacing: 0; white-space: nowrap; }
+    .letter-photo .organizer-photo { aspect-ratio: 3 / 4; }
+    .letter-text { columns: 2; column-gap: 34px; column-rule: 2px dotted var(--c); }
+    .letter-text:has(.letter-soon) { columns: auto; align-self: center; }
+    .letter-text > .letter-page:last-child > p:last-child { margin-bottom: 0; }
+  }
+  @media (max-width: 759px) {
+    .letter-tabs { gap: 6px; padding: 0 8px; }
+    .letter-tab { flex-direction: column; gap: 2px; min-height: 92px; padding: 4px 2px 8px; border-radius: 18px 18px 0 0; text-align: center; }
+    .letter-tab:hover { min-height: 92px; }
+    .letter-tab[aria-selected="true"] { min-height: 102px; }
+    .letter-tab img { width: 46px; height: 46px; margin-block: -10px -6px; translate: 0 -8px; }
+    .letter-tab small { font-size: 11px; }
+    .letter-tab b { font-size: 14px; line-height: 1.35; }
+    .letter-tab .nick { display: block; font-size: 12px; letter-spacing: 0; }
+    .letter { gap: 14px; padding: 18px 0 14px; border-width: 6px; }
+    .letter-who { display: flex; align-items: center; gap: 18px; padding: 0 18px; }
+    .letter-photo { flex: none; width: 92px; padding: 5px 5px 14px; }
+    .letter-who h3 { font-size: 21px; }
+    /* スマホでは段落ごとのカードを横にめくる。ページの縦の長さを増やさない */
+    .letter-text { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px 16px 8px; overscroll-behavior-x: contain; scrollbar-width: none; }
+    .letter-text::-webkit-scrollbar { display: none; }
+    .letter-page { flex: 0 0 calc(100% - 22px); scroll-snap-align: center; padding: 16px; border-radius: 16px; background: var(--cream); }
+    .letter-page:only-child { flex-basis: 100%; }
+    .letter-page p:last-child { margin-bottom: 0; }
+    .letter-pager { display: flex; align-items: center; justify-content: center; gap: 18px; font-size: 14px; font-weight: 700; }
+    .letter-pager button { width: 46px; height: 46px; border: 0; border-radius: 50%; background: var(--c); box-shadow: 0 3px 0 rgba(43, 36, 83, .28); color: var(--navy); font: inherit; font-size: 18px; font-weight: 900; line-height: 1; cursor: pointer; }
+    .letter-pager button:disabled { opacity: .35; box-shadow: none; cursor: default; }
+    .letter-pager button:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .letters.tabbed .letter.on { animation: none; } .letter-tab, .letter-tab img, .snap { transition: none; } }
   .skip { position: absolute; top: -100px; }
   .skip:focus { top: 0; z-index: 60; padding: 8px 16px; background: #fff; }
 
@@ -423,8 +535,8 @@
 </style>
 <noscript><style>.intro{display:none!important}.ch,.reveal,.box,.hero .fv,.hero .art-in{opacity:1!important;transform:none!important;animation:none!important}</style></noscript>
 <link rel="stylesheet" href="/assets/site-footer.css?v=1">
-<link rel="stylesheet" href="/assets/site-navigation.css?v=2">
-<link rel="stylesheet" href="/assets/organizer-profiles.css">
+<link rel="stylesheet" href="/assets/site-navigation.css?v=3">
+<link rel="stylesheet" href="/assets/site-links.css?v=1">
 </head>
 <body>
 
@@ -482,13 +594,16 @@
   <div class="site-header-inner">
     <a class="site-brand" href="/">
       <img src="/images/president-salute.png" alt="" width="1280" height="1280">
-      <span>岡山大学公式イベント</span>
+      <span class="site-brand-text">
+        <b>岡山大学公式イベント</b>
+        <svg viewBox="0 0 150 10" aria-hidden="true" fill="none" stroke="#d9cfff" stroke-width="1"><path d="M0 6H58M92 6H150"/><path d="M48 3l4 3-4 3M102 3l-4 3 4 3"/><path d="M64 7l6-5 5 4 5-4 6 5"/></svg>
+      </span>
     </a>
     <nav class="site-nav" aria-label="サイト内ナビゲーション">
-      <a href="/#top" aria-current="page">イベントトップ</a>
-      <a href="/report/">開催レポート</a>
-      <a href="/groups/">発表団体紹介</a>
-      <a href="/staff/">運営者一覧</a>
+      <a href="/#top" aria-current="page"><img src="/images/sweets/sweets-pumpkin.png" alt="" width="130" height="130"><span><span>イベント</span><span>トップ</span></span></a>
+      <a href="/report/"><img src="/images/sweets/sweets-ghost-bat.png" alt="" width="220" height="138"><span><span>開催</span><span>レポート</span></span></a>
+      <a href="/groups/"><img src="/images/sweets/sweets-wrap-purple.png" alt="" width="118" height="155"><span><span>発表団体</span><span>紹介</span></span></a>
+      <a href="/staff/"><img src="/images/sweets/sweets-lolli-pink.png" alt="" width="94" height="118"><span><span>運営者</span><span>一覧</span></span></a>
     </nav>
   </div>
 </header>
@@ -534,7 +649,7 @@
     <svg class="hero-wave" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60C180 20 360 10 560 40S900 100 1100 70 1360 20 1440 30V110H0Z" fill="#fbf6ee"/></svg>
   </section>
 
-  <section id="overview" aria-labelledby="overview-title">
+  <section id="overview" data-deco="concept" aria-labelledby="overview-title">
     <div class="wrap">
       <div class="about-grid">
         <div class="about-label reveal">
@@ -556,7 +671,8 @@
   </section>
 
   <!-- 3. 3つの狙い -->
-  <section id="purpose" class="overview-band" aria-labelledby="purpose-title">
+  <section id="purpose" class="tone" data-deco="purpose" aria-labelledby="purpose-title">
+    <svg class="tone-wave" viewBox="0 0 1440 35" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22C240 2 480 0 720 16S1200 34 1440 10V35H0Z" fill="#fffaf3"/></svg>
     <div class="wrap">
       <div class="head">
         <span class="script reveal">Purpose</span>
@@ -585,93 +701,152 @@
     </div>
   </section>
 
-  <section id="report" aria-labelledby="report-title">
+  <section id="report" data-deco="report" aria-labelledby="report-title">
+    <svg class="tone-wave" viewBox="0 0 1440 35" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22C240 2 480 0 720 16S1200 34 1440 10V35H0Z" fill="#fbf6ee"/></svg>
     <div class="wrap">
       <div class="head">
-        <span class="script">Event Report</span>
-        <h2 id="report-title">当日の様子をお届け！</h2>
+        <span class="script reveal">Event Report</span>
+        <h2 id="report-title" class="split">当日の様子をお届け！</h2>
       </div>
       <div class="report-teaser">
-        <figure class="panel report-photo">
-          <img src="/images/report/group-photo.jpg" alt="仮装した学生と金色のマントを羽織った那須学長の集合写真" width="1200" height="700" loading="lazy" decoding="async">
-          <figcaption>学長と参加者の集合写真</figcaption>
-        </figure>
+        <div class="report-photo-wrap box">
+          <figure class="panel report-photo">
+            <img src="/images/report/group-photo.jpg" alt="仮装した学生と金色のマントを羽織った那須学長の集合写真" width="1200" height="700" loading="lazy" decoding="async">
+            <figcaption>学長と参加者の集合写真</figcaption>
+          </figure>
+          <p class="sticker"><span>参加者</span><b>107</b><span>名</span></p>
+        </div>
         <div class="report-text">
           <h3>仮装した学生と那須学長が集まった、ハロウィンの夜。</h3>
-          <p>当日は107名が参加。学長の講演、学生による提案、仮装のまま語り合う交流会が行われました。</p>
+          <p>学長の講演、学生による提案、仮装のまま語り合う交流会が行われました。</p>
           <ul class="report-points">
-            <li><a href="/report/#scenes"><img src="/images/report/president.jpg" alt="" width="901" height="1200" loading="lazy" decoding="async">当日の写真と仮装ギャラリー<span aria-hidden="true">→</span></a></li>
-            <li><a href="/report/#awards"><img src="/images/president-award-mori.jpg" alt="" width="1200" height="1594" loading="lazy" decoding="async">仮装大賞・学長賞の受賞者<span aria-hidden="true">→</span></a></li>
-            <li><a href="/report/#interviews"><img src="/images/report/presentation-2.jpg" alt="" width="1200" height="675" loading="lazy" decoding="async">10団体・11組の発表者インタビュー<span aria-hidden="true">→</span></a></li>
+            <li><a href="/report/#scenes"><img src="/images/report/president.jpg" alt="" width="901" height="1200" loading="lazy" decoding="async"><span>当日の写真と<span class="nb">仮装ギャラリー</span></span></a></li>
+            <li><a href="/report/#awards"><img src="/images/president-award-mori.jpg" alt="" width="1200" height="1594" loading="lazy" decoding="async"><span>仮装大賞・学長賞の<span class="nb">受賞者</span></span></a></li>
+            <li><a href="/report/#interviews"><img src="/images/report/presentation-2.jpg" alt="" width="1200" height="675" loading="lazy" decoding="async"><span>10団体・11組の<span class="nb">発表者インタビュー</span></span></a></li>
+            <li><a href="/report/#survey"><img src="/images/report/venue.jpg" alt="" width="1200" height="904" loading="lazy" decoding="async"><span>数字と<span class="nb">参加者の声</span></span></a></li>
           </ul>
-          <a class="btn" href="/report/">開催レポートを読む<svg class="arr" aria-hidden="true"><use href="#i-arr"/></svg></a>
+          <a class="btn" href="/report/"><svg class="pk" aria-hidden="true" style="color:#2b2453"><use href="#i-pk"/></svg>開催レポートを読む<svg class="arr" aria-hidden="true"><use href="#i-arr"/></svg></a>
         </div>
       </div>
-      <nav class="explore-links" aria-label="イベントの詳しい記録">
-        <a href="/report/#survey">数字と参加者の声 <span aria-hidden="true">→</span></a>
-        <a href="/groups/">発表団体紹介 <span aria-hidden="true">→</span></a>
-      </nav>
     </div>
   </section>
 
-  <section id="board-meeting" class="overview-band" aria-labelledby="board-title">
+  <section id="board-meeting" class="tone" data-deco="board" aria-labelledby="board-title">
+    <svg class="tone-wave" viewBox="0 0 1440 35" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22C240 2 480 0 720 16S1200 34 1440 10V35H0Z" fill="#fffaf3"/></svg>
     <div class="wrap">
       <div class="head">
-        <span class="script">After the Event</span>
-        <h2 id="board-title">学長・理事ミーティングで提案しました！</h2>
+        <span class="script reveal">After the Event</span>
+        <h2 id="board-title" class="split"><span>学長・</span><span>理事ミーティングで</span>提案しました！</h2>
         <p class="home-section-lead">ハロウィンパーティーで生まれたアイデアをもとに、発表者たちは後日、那須学長と理事の皆さんに改めて提案しました。</p>
       </div>
       <div class="home-board-photos">
-        <figure class="panel">
+        <div class="box"><figure class="snap">
           <img src="/images/board-meeting/80740.jpg" alt="学長・理事ミーティングで桃下村塾の学生2人が提案する様子" width="1024" height="768" loading="lazy" decoding="async">
-          <figcaption>桃下村塾の提案「岡大生の『あったらいいな』をこれからもカタチに。」</figcaption>
-        </figure>
-        <figure class="panel">
+          <figcaption><b>桃下村塾</b>岡大生の「あったらいいな」をこれからもカタチに。</figcaption>
+        </figure></div>
+        <div class="box"><figure class="snap">
           <img src="/images/board-meeting/80502.jpg" alt="WIZARDSの発表者が留学生の受け入れについて提案する様子" width="768" height="1024" loading="lazy" decoding="async">
-          <figcaption>WIZARDSが提案した、留学生を部活動で受け入れる仕組み</figcaption>
-        </figure>
+          <figcaption><b>WIZARDS</b>留学生を部活動で受け入れる仕組み</figcaption>
+        </figure></div>
       </div>
-      <a class="home-section-link" href="/report/#board-meeting">学長・理事ミーティングの詳細を見る <span aria-hidden="true">→</span></a>
+      <div class="go-peek">
+        <img src="/images/president-idea.png" alt="" width="1280" height="1280" loading="lazy" decoding="async">
+        <a class="go go-main" href="/report/#board-meeting">
+          <img class="go-sweet" src="/images/sweets/sweets-pumpkin.png" alt="" width="130" height="130" loading="lazy" decoding="async">
+          <span class="go-text"><small>提案の様子と公式ニュース</small><b>学長・理事ミーティングの<span class="nb">詳細を見る</span></b></span>
+        </a>
+      </div>
     </div>
   </section>
 
-  <section id="organizer-comments" aria-labelledby="organizer-comments-title">
+  <section id="organizer-comments" data-deco="organizers" aria-labelledby="organizer-comments-title">
+    <svg class="tone-wave" viewBox="0 0 1440 35" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22C240 2 480 0 720 16S1200 34 1440 10V35H0Z" fill="#fbf6ee"/></svg>
     <div class="wrap">
-      <div class="head"><h2 id="organizer-comments-title">主催者コメント</h2></div>
-      <article class="panel home-organizers">
-        <div class="organizer-profile">
-          <img class="organizer-portrait" src="/images/organizers/dory.webp" alt="" width="720" height="960" loading="lazy" decoding="async">
-          <div>
-            <p class="organizer-role">全体統括</p>
-            <h3>森岡凛</h3>
-            <p class="organizer-meta">工学部3回生・ドリー</p>
-          </div>
-        </div>
-        <p>このイベントをきっかけに岡大が少しずつ変わっていくことが、主催者として何より嬉しいです。</p>
-      </article>
-      <div class="home-organizer-grid">
-        <article class="panel">
-          <div class="organizer-profile">
+      <div class="head">
+        <span class="script reveal">From the Organizers</span>
+        <h2 id="organizer-comments-title" class="split">主催者コメント</h2>
+      </div>
+      <!-- JSが動かない環境では、タブを出さずに3人分を縦に並べる -->
+      <div class="letter-tabs" id="letter-tabs" role="tablist" aria-label="コメントを読む主催者を選ぶ" hidden>
+        <button class="letter-tab" type="button" role="tab" id="tab-dory" aria-controls="letter-dory" aria-selected="true">
+          <img src="/images/sweets/sweets-pumpkin.png" alt="" width="130" height="130" loading="lazy" decoding="async">
+          <span><small>全体統括</small><b>森岡凛<span class="nick">（ドリー）</span></b></span>
+        </button>
+        <button class="letter-tab" type="button" role="tab" id="tab-soncho" aria-controls="letter-soncho" aria-selected="false" tabindex="-1">
+          <img src="/images/sweets/sweets-ghost-bat.png" alt="" width="220" height="138" loading="lazy" decoding="async">
+          <span><small>渉外統括</small><b>越智裕介<span class="nick">（村長）</span></b></span>
+        </button>
+        <button class="letter-tab" type="button" role="tab" id="tab-harukaze" aria-controls="letter-harukaze" aria-selected="false" tabindex="-1">
+          <img src="/images/sweets/sweets-lolli-pink.png" alt="" width="94" height="118" loading="lazy" decoding="async">
+          <span><small>装飾統括</small><b>村岡春風<span class="nick">（はるかぜ）</span></b></span>
+        </button>
+      </div>
+      <div class="letters" id="letters">
+        <article class="letter letter-dory on" id="letter-dory" aria-labelledby="name-dory">
+          <div class="letter-who">
+            <div class="letter-photo"><img class="organizer-photo" src="/images/organizers/dory.webp" alt="森岡凛の写真" width="720" height="960" loading="lazy" decoding="async"></div>
             <div>
-              <p class="organizer-role">渉外統括</p>
-              <h3>越智裕介</h3>
-              <p class="organizer-meta">大学院修士2回生・村長</p>
+              <p class="organizer-role">全体統括</p>
+              <h3 id="name-dory">森岡凛<span class="nick">（ドリー）</span></h3>
+              <p class="organizer-meta">工学部3回生</p>
             </div>
+          </div>
+          <div class="letter-text">
+            <div class="letter-page"><p>全体統括として本イベントを企画・運営した、工学部3回生の森岡凛（ドリー）です！ 那須学長や阿部理事、各サークルの幹部や岡大生の皆さんのご協力で、イベントを成功に収めることができました。本当にありがとうございます。皆さんにも、心から楽しんでいただけていたら嬉しいです。</p></div>
+            <div class="letter-page"><p>企画のきっかけは、桃下村塾のメンバーや学部の友人から聞いてきた「もうちょっと岡大、こうならないかな〜」という身近な悩みです。AIでアプリや仕組みの試作品をつくりやすくなった今、文理を問わず、学生が悩みを実際に動く解決策にして、学長たちに提案できる場をつくりたいと思いました。ちょうどハロウィンの時期だったので、お菓子やジュースも用意し、気軽に参加しながら課題について真剣に考えられるパーティーにしました。</p></div>
+            <div class="letter-page"><p>当日は、発表者の皆さんが「岡大をよりよくしたい」という熱量を持って、課題の発見から解決策までを質の高いプレゼンにまとめてくれました。全ての発表者が、岡大の方針を決める学長・理事ミーティングで再び提案する機会をいただき、いくつもの提案が岡大の公式サービスとして運用されることも決まりました。イベントをきっかけに岡大が少しずつ変わっていくことが、主催者として何より嬉しいです。</p></div>
+            <div class="letter-page"><p>運営を通じて、人を巻き込む力も身につきました。私が関わるコミュニティすべてに告知し、電話や対面で一人ひとりに声をかけました。桃下村塾ではメンバーの成長も大切にしています。運営メンバーにも、自分のつながりの中で直接声をかけてもらい、進み具合を確かめながら呼びかけを続けた結果、当日は107名の方にご参加いただきました。一方で、直前の方針変更で予定が詰まり、スタッフに無理をさせてしまったことは反省点です。企画を組み立てる力と、最後までやり切るための調整力をもっと磨きたいと思います。</p></div>
+            <div class="letter-page"><p>岡大初の公式ハロウィーンパーティーは、来年度も開催します。次回はさらに規模を広げ、岡大がよりよく変わっていくきっかけになるイベントにしたいです。ぜひまたご参加ください！ 改めて、ご協力くださった皆さん、本当にありがとうございました。</p></div>
+          </div>
+          <div class="letter-pager">
+            <button type="button" data-step="-1" aria-label="前のページへ">←</button>
+            <span><b class="letter-now">1</b> / 5</span>
+            <button type="button" data-step="1" aria-label="次のページへ">→</button>
           </div>
         </article>
-        <article class="panel">
-          <div class="organizer-profile">
+        <article class="letter letter-soncho" id="letter-soncho" aria-labelledby="name-soncho">
+          <div class="letter-who">
+            <div class="letter-photo"><img class="letter-sweet" src="/images/sweets/sweets-ghost-bat.png" alt="" width="220" height="138" loading="lazy" decoding="async"></div>
+            <div>
+              <p class="organizer-role">渉外統括</p>
+              <h3 id="name-soncho">越智裕介<span class="nick">（村長）</span></h3>
+              <p class="organizer-meta">大学院修士2回生</p>
+            </div>
+          </div>
+          <div class="letter-text">
+            <div class="letter-page"><p>渉外統括を担当しました、大学院修士2回生、桃下村塾代表の越智裕介（村長）です！</p><p>今回は、那須学長をはじめ、参加してくださった学生団体の皆さんへのお声がけや、関係者間の調整を担当しました。多くの方々のご協力のおかげで、本イベントを実現できたこと、心より感謝しています。</p></div>
+            <div class="letter-page"><p>私が今回、何より嬉しかったのは、イベント終了後も発表者の皆さんを学長・理事ミーティングという次の舞台につなげられたことです。学生の想いやアイデアが、実際に大学を動かすきっかけになる。そんな可能性を、今回のイベントを通じて実感しました。</p></div>
+            <div class="letter-page"><p>また、桃下村塾という学生団体の可能性をさらに広げ、日頃からお世話になっている岡山大学に、少しでも恩返しができたのではないかと感じています。</p><p>これからも、学生と大学をつなぎ、一人ひとりの挑戦がより大きな価値を生み出すような機会を、桃下村塾としてつくり続けていきたいと思います。</p><p>改めまして、本イベントに関わってくださった皆さん、本当にありがとうございました！</p></div>
+          </div>
+          <div class="letter-pager">
+            <button type="button" data-step="-1" aria-label="前のページへ">←</button>
+            <span><b class="letter-now">1</b> / 3</span>
+            <button type="button" data-step="1" aria-label="次のページへ">→</button>
+          </div>
+        </article>
+        <article class="letter letter-harukaze" id="letter-harukaze" aria-labelledby="name-harukaze">
+          <div class="letter-who">
+            <div class="letter-photo"><img class="letter-sweet" src="/images/sweets/sweets-lolli-pink.png" alt="" width="94" height="118" loading="lazy" decoding="async"></div>
             <div>
               <p class="organizer-role">装飾統括</p>
-              <h3>村岡春風</h3>
-              <p class="organizer-meta">GDP3回生・はるかぜ</p>
+              <h3 id="name-harukaze">村岡春風<span class="nick">（はるかぜ）</span></h3>
+              <p class="organizer-meta">GDP3回生</p>
             </div>
+          </div>
+          <div class="letter-text">
+            <div class="letter-page letter-soon"><span class="script" aria-hidden="true">Coming soon...</span><p>はるかぜのコメントは後日掲載予定です。</p></div>
           </div>
         </article>
       </div>
-      <nav class="explore-links" aria-label="主催者と運営者">
-        <a href="/report/#organizer-comments">主催者コメントの全文を読む <span aria-hidden="true">→</span></a>
-        <a href="/staff/">運営者一覧 <span aria-hidden="true">→</span></a>
+      <nav class="go-links" aria-label="運営者と発表団体">
+        <a class="go go-mint" href="/staff/">
+          <img class="go-sweet" src="/images/sweets/sweets-lolli-pink.png" alt="" width="94" height="118" loading="lazy" decoding="async">
+          <span class="go-text"><small>パーティーをつくったメンバー</small><b>運営者一覧を見る</b></span>
+        </a>
+        <a class="go go-yellow" href="/groups/">
+          <img class="go-sweet" src="/images/sweets/sweets-wrap-orange.png" alt="" width="152" height="135" loading="lazy" decoding="async">
+          <span class="go-text"><small>学長に提案した10団体</small><b>発表団体紹介を見る</b></span>
+        </a>
       </nav>
     </div>
   </section>
@@ -764,7 +939,12 @@
   // ---- お菓子の飾りを配置（画像は images/sweets/） ----
   // [画像名, 左%, 上（数値=% / 'edge'=セクションの境目）, 幅px, 回転, PCのみ]
   var layouts = {
-    heroLeft: [['hero-left', 1, 46, 120, 0, 1]]
+    heroLeft: [['hero-left', 1, 46, 120, 0, 1]],
+    concept: [['choco', 1, 26, 100, -6, 1], ['beans-a', 4, 64, 80, 10, 1], ['bean-red', 97, 64, 46, 20, 1]],
+    purpose: [['ghost-bat', 62, 'edge', 210, 0, 0], ['popcorn', 96, 'edge', 120, 6, 1], ['bean-green', 12, 'edge', 50, -20, 1]],
+    report: [['pumpkin', 42, 'edge', 120, -8, 0], ['wrap-purple', 4, 'edge', 110, 0, 1], ['lolli-pink', 95, 'edge', 92, 8, 1], ['bean-red', 84, 'edge', 46, -10, 1]],
+    board: [['beans-b', 30, 'edge', 170, 0, 0], ['wrap-orange', 82, 'edge', 140, -6, 0], ['candy-bag', 97, 36, 110, 6, 1], ['ghost-cookie', 2, 60, 96, -8, 1]],
+    organizers: [['wrap-purple', 90, 'edge', 80, 10, 0], ['pumpkin', 8, 'edge', 100, 10, 1], ['bean-green', 55, 'edge', 50, 20, 0], ['lolli-pink', 97, 44, 84, -8, 1]]
   };
   function place(container, list) {
     list.forEach(function (d, n) {
@@ -789,6 +969,81 @@
   }
   var C = { red: '#e8505b', pink: '#f07aa8', yellow: '#f6c945', green: '#7bc96f', purple: '#8a5cd0', orange: '#f5893a', blue: '#5aa9e6' };
   place(document.querySelector('.hero'), layouts.heroLeft);
+  document.querySelectorAll('[data-deco]').forEach(function (sec) { place(sec, layouts[sec.getAttribute('data-deco')]); });
+
+  // ---- 境目のお菓子を押すと、小さなお菓子がはじける ----
+  document.addEventListener('click', function (e) {
+    var sweet = e.target.closest('.deco.edge');
+    if (!sweet || reduce) return;
+    var colors = [C.red, C.pink, C.yellow, C.green, C.purple, C.orange, C.blue];
+    var sec = sweet.parentNode, sb = sec.getBoundingClientRect(), b = sweet.getBoundingClientRect();
+    sweet.classList.add('pop');
+    setTimeout(function () { sweet.classList.remove('pop'); }, 140);
+    for (var k = 0; k < 18; k++) {
+      var c = document.createElement('i'), size = 7 + Math.random() * 9, angle = Math.PI * 2 * k / 18, dist = 70 + Math.random() * 80;
+      c.className = 'crumb';
+      c.style.cssText = 'left:' + (b.left - sb.left + b.width / 2) + 'px;top:' + (b.top - sb.top + b.height / 2) + 'px;width:' + size + 'px;height:' + (k % 3 ? size : size * 1.7) + 'px;background:' + colors[k % colors.length] + (k % 2 ? ';border-radius:50%' : '');
+      c.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+      c.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
+      c.style.setProperty('--spin', Math.random() * 540 + 'deg');
+      c.addEventListener('animationend', function () { this.remove(); });
+      sec.appendChild(c);
+    }
+  });
+
+  // ---- 主催者コメント：タブで人を切り替え、スマホでは横にめくる ----
+  (function () {
+    var list = document.getElementById('letter-tabs'), box = document.getElementById('letters');
+    var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+    function select(tab, focus) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', on);
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).classList.toggle('on', on);
+      });
+      if (focus) tab.focus();
+    }
+    tabs.forEach(function (t, n) {
+      var panel = document.getElementById(t.getAttribute('aria-controls'));
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', t.id);
+      t.addEventListener('click', function () { select(t); });
+      t.addEventListener('keydown', function (e) {
+        var to = { ArrowRight: n + 1, ArrowLeft: n - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (to === undefined) return;
+        e.preventDefault();
+        select(tabs[(to + tabs.length) % tabs.length], true);
+      });
+    });
+    list.hidden = false;
+    box.classList.add('tabbed');
+
+    box.querySelectorAll('.letter').forEach(function (letter) {
+      var pager = letter.querySelector('.letter-pager');
+      if (!pager) return;
+      var text = letter.querySelector('.letter-text'), pages = text.children;
+      var now = pager.querySelector('.letter-now'), buttons = pager.querySelectorAll('button');
+      function index() {
+        var step = pages[1].offsetLeft - pages[0].offsetLeft;
+        return step > 0 ? Math.max(0, Math.min(pages.length - 1, Math.round(text.scrollLeft / step))) : 0;
+      }
+      function update() {
+        var i = index();
+        now.textContent = i + 1;
+        buttons[0].disabled = i === 0;
+        buttons[1].disabled = i === pages.length - 1;
+      }
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var to = pages[Math.max(0, Math.min(pages.length - 1, index() + Number(btn.dataset.step)))];
+          text.scrollTo({ left: to.offsetLeft - (text.clientWidth - to.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
+        });
+      });
+      text.addEventListener('scroll', update, { passive: true });
+      update();
+    });
+  })();
 
   // ---- 紙吹雪（お菓子色）をファーストビュー全体とオープニングに降らせる ----
   function rain(cf, h) {

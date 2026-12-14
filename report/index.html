@@ -40,12 +40,13 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/groups/groups.css?v=3">
-<link rel="stylesheet" href="report.css?v=4">
+<link rel="stylesheet" href="report.css?v=5">
 <link rel="stylesheet" href="/assets/site-footer.css?v=1">
-<link rel="stylesheet" href="/assets/site-navigation.css?v=2">
-<link rel="stylesheet" href="/assets/organizer-profiles.css">
+<link rel="stylesheet" href="/assets/site-navigation.css?v=3">
+<link rel="stylesheet" href="/assets/site-links.css?v=1">
+<link rel="stylesheet" href="/assets/organizer-profiles.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main">本文へ</a>
@@ -53,13 +54,16 @@
   <div class="site-header-inner">
     <a class="site-brand" href="/">
       <img src="/images/president-salute.png" alt="" width="1280" height="1280">
-      <span>岡山大学公式イベント</span>
+      <span class="site-brand-text">
+        <b>岡山大学公式イベント</b>
+        <svg viewBox="0 0 150 10" aria-hidden="true" fill="none" stroke="#d9cfff" stroke-width="1"><path d="M0 6H58M92 6H150"/><path d="M48 3l4 3-4 3M102 3l-4 3 4 3"/><path d="M64 7l6-5 5 4 5-4 6 5"/></svg>
+      </span>
     </a>
     <nav class="site-nav" aria-label="サイト内ナビゲーション">
-      <a href="/#top">イベントトップ</a>
-      <a href="/report/" aria-current="page">開催レポート</a>
-      <a href="/groups/">発表団体紹介</a>
-      <a href="/staff/">運営者一覧</a>
+      <a href="/#top"><img src="/images/sweets/sweets-pumpkin.png" alt="" width="130" height="130"><span><span>イベント</span><span>トップ</span></span></a>
+      <a href="/report/" aria-current="page"><img src="/images/sweets/sweets-ghost-bat.png" alt="" width="220" height="138"><span><span>開催</span><span>レポート</span></span></a>
+      <a href="/groups/"><img src="/images/sweets/sweets-wrap-purple.png" alt="" width="118" height="155"><span><span>発表団体</span><span>紹介</span></span></a>
+      <a href="/staff/"><img src="/images/sweets/sweets-lolli-pink.png" alt="" width="94" height="118"><span><span>運営者</span><span>一覧</span></span></a>
     </nav>
   </div>
 </header>
@@ -548,8 +552,8 @@
         <img class="organizer-portrait" src="/images/organizers/dory.webp" alt="" width="720" height="960" loading="lazy" decoding="async">
         <div>
           <p class="organizer-role">全体統括</p>
-          <h3>森岡凛</h3>
-          <p class="organizer-meta">工学部3回生・ドリー</p>
+          <h3>森岡凛<span class="organizer-nick">（ドリー）</span></h3>
+          <p class="organizer-meta">工学部3回生</p>
         </div>
       </div>
       <div class="organizer-copy">
@@ -565,8 +569,8 @@
         <div class="organizer-profile">
           <div>
             <p class="organizer-role">渉外統括</p>
-            <h3>越智裕介</h3>
-            <p class="organizer-meta">大学院修士2回生・村長</p>
+            <h3>越智裕介<span class="organizer-nick">（村長）</span></h3>
+            <p class="organizer-meta">大学院修士2回生</p>
           </div>
         </div>
         <div class="organizer-copy">
@@ -582,8 +586,8 @@
         <div class="organizer-profile">
           <div>
             <p class="organizer-role">装飾統括</p>
-            <h3>村岡春風</h3>
-            <p class="organizer-meta">GDP3回生・はるかぜ</p>
+            <h3>村岡春風<span class="organizer-nick">（はるかぜ）</span></h3>
+            <p class="organizer-meta">GDP3回生</p>
           </div>
         </div>
         <div class="organizer-copy">
@@ -613,6 +617,16 @@
     </details>
   </section>
 
+  <nav class="wrap go-links report-next" aria-label="続けて読む">
+    <a class="go go-yellow" href="/groups/">
+      <img class="go-sweet" src="/images/sweets/sweets-wrap-orange.png" alt="" width="152" height="135" loading="lazy" decoding="async">
+      <span class="go-text"><small>学長に提案した10団体</small><b>発表団体紹介を見る</b></span>
+    </a>
+    <a class="go go-mint" href="/staff/">
+      <img class="go-sweet" src="/images/sweets/sweets-lolli-pink.png" alt="" width="94" height="118" loading="lazy" decoding="async">
+      <span class="go-text"><small>パーティーをつくったメンバー</small><b>運営者一覧を見る</b></span>
+    </a>
+  </nav>
   <div class="wrap report-back"><a href="/">イベントトップへ戻る</a></div>
 </main>
 <footer class="site-footer" id="site-footer">
