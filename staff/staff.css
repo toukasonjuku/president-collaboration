@@ -1,8 +1,4 @@
-.staff-main { padding-block: 64px 80px; }
-.staff-intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 40px; }
-.staff-intro h1 { margin-bottom: 14px; }
-.staff-intro > img { flex: none; width: clamp(150px, 26vw, 290px); height: auto; margin-bottom: -18px; }
-.staff-lead { color: var(--muted); margin: 0; }
+.staff-main { padding-block: 66px 34px; }
 .staff-roles {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -62,13 +58,11 @@
   box-shadow: 0 2px 4px #2b245324;
 }
 .staff-photo img { width: 100%; height: auto; }
-.staff-main .go-links { margin-top: 64px; }
+.staff-main .go-peek { margin-top: 30px; }
 
 @media (max-width: 860px) { .staff-roles { grid-template-columns: 1fr; gap: 26px; } }
 @media (max-width: 599px) {
-  .staff-main { padding-block: 56px 64px; }
-  .staff-intro { position: relative; margin-bottom: 36px; }
-  .staff-intro > img { position: absolute; right: -6px; top: -14px; width: 128px; margin: 0; }
+  .staff-main { padding-block: 52px 26px; }
   .staff-photo { padding: 8px 8px 22px; }
 }
 @media (prefers-reduced-motion: reduce) { .staff-role > img { transition: none; } }

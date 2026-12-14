@@ -536,7 +536,7 @@
 <noscript><style>.intro{display:none!important}.ch,.reveal,.box,.hero .fv,.hero .art-in{opacity:1!important;transform:none!important;animation:none!important}</style></noscript>
 <link rel="stylesheet" href="/assets/site-footer.css?v=1">
 <link rel="stylesheet" href="/assets/site-navigation.css?v=3">
-<link rel="stylesheet" href="/assets/site-links.css?v=1">
+<link rel="stylesheet" href="/assets/site-links.css?v=2">
 </head>
 <body>
 
@@ -838,19 +838,31 @@
           </div>
         </article>
       </div>
-      <nav class="go-links" aria-label="運営者と発表団体">
-        <a class="go go-mint" href="/staff/">
-          <img class="go-sweet" src="/images/sweets/sweets-lolli-pink.png" alt="" width="94" height="118" loading="lazy" decoding="async">
-          <span class="go-text"><small>パーティーをつくったメンバー</small><b>運営者一覧を見る</b></span>
-        </a>
-        <a class="go go-yellow" href="/groups/">
-          <img class="go-sweet" src="/images/sweets/sweets-wrap-orange.png" alt="" width="152" height="135" loading="lazy" decoding="async">
-          <span class="go-text"><small>学長に提案した10団体</small><b>発表団体紹介を見る</b></span>
-        </a>
-      </nav>
     </div>
   </section>
 </main>
+<nav class="next-stop" aria-labelledby="next-stop-title">
+  <div class="next-stop-inner">
+    <h2 class="next-stop-title" id="next-stop-title"><span aria-hidden="true">Next Stop</span>つぎはどこへ行く？</h2>
+    <ul>
+      <li><a class="next-card" href="/report/">
+        <span class="next-photo"><img src="/images/thumbs/next-report.webp" alt="" width="560" height="350" loading="lazy" decoding="async"></span>
+        <img class="next-sweet" src="/images/sweets/sweets-ghost-bat.png" alt="" width="220" height="138" loading="lazy" decoding="async">
+        <span class="next-text"><small>当日の写真と受賞者</small><b>開催レポート</b></span>
+      </a></li>
+      <li><a class="next-card" href="/groups/">
+        <span class="next-photo"><img src="/images/thumbs/group-wizards.webp" alt="" width="560" height="350" loading="lazy" decoding="async"></span>
+        <img class="next-sweet" src="/images/sweets/sweets-wrap-orange.png" alt="" width="152" height="135" loading="lazy" decoding="async">
+        <span class="next-text"><small>学長に提案した10団体</small><b>発表団体紹介</b></span>
+      </a></li>
+      <li><a class="next-card" href="/staff/">
+        <span class="next-photo"><img src="/images/thumbs/next-staff.webp" alt="" width="560" height="350" loading="lazy" decoding="async"></span>
+        <img class="next-sweet" src="/images/sweets/sweets-lolli-pink.png" alt="" width="94" height="118" loading="lazy" decoding="async">
+        <span class="next-text"><small>企画・運営のメンバー</small><b>運営者一覧</b></span>
+      </a></li>
+    </ul>
+  </div>
+</nav>
 
 <footer class="site-footer" id="site-footer">
   <div class="site-footer-inner">
@@ -991,34 +1003,9 @@
     }
   });
 
-  // ---- 主催者コメント：タブで人を切り替え、スマホでは横にめくる ----
+  // ---- 主催者コメント：スマホでは横にめくる（人の切り替えは assets/tabs.js） ----
   (function () {
-    var list = document.getElementById('letter-tabs'), box = document.getElementById('letters');
-    var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
-    function select(tab, focus) {
-      tabs.forEach(function (t) {
-        var on = t === tab;
-        t.setAttribute('aria-selected', on);
-        t.tabIndex = on ? 0 : -1;
-        document.getElementById(t.getAttribute('aria-controls')).classList.toggle('on', on);
-      });
-      if (focus) tab.focus();
-    }
-    tabs.forEach(function (t, n) {
-      var panel = document.getElementById(t.getAttribute('aria-controls'));
-      panel.setAttribute('role', 'tabpanel');
-      panel.setAttribute('aria-labelledby', t.id);
-      t.addEventListener('click', function () { select(t); });
-      t.addEventListener('keydown', function (e) {
-        var to = { ArrowRight: n + 1, ArrowLeft: n - 1, Home: 0, End: tabs.length - 1 }[e.key];
-        if (to === undefined) return;
-        e.preventDefault();
-        select(tabs[(to + tabs.length) % tabs.length], true);
-      });
-    });
-    list.hidden = false;
-    box.classList.add('tabbed');
-
+    var box = document.getElementById('letters');
     box.querySelectorAll('.letter').forEach(function (letter) {
       var pager = letter.querySelector('.letter-pager');
       if (!pager) return;
@@ -1179,5 +1166,6 @@
 
 })();
 </script>
+<script src="/assets/tabs.js"></script>
 </body>
 </html>
