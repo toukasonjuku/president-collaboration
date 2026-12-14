@@ -4,3 +4,29 @@
 @media(max-width:599px){.group-intro{gap:12px}.group-count{width:72px;height:72px;margin-top:4px}.group-count strong{font-size:30px}.group-count span{font-size:8px;letter-spacing:.1em}.group-count small{display:none}.group-intro .lead{font-size:20px}.intro-copy{font-size:14px}.photo-listing{grid-template-columns:1fr;gap:24px}.photo-listing .card-body{padding:24px}.photo-listing .card-body h2{font-size:23px}.group-intro .eyebrow{font-size:24px}.activity-gallery{gap:12px}.activity-gallery .activity-photo{padding:12px}.activity-gallery .activity-photo small{font-size:8px}.group-intro{flex-wrap:wrap}.group-count{position:absolute;right:20px;top:44px}.group-intro h1{font-size:32px;padding-right:70px}.group-intro>.group-count{pointer-events:none}}
 .group-description{margin-bottom:28px}.photo-listing .group-description p{margin:0 0 16px;line-height:1.95}.photo-listing .group-description p:last-child{margin-bottom:0}.group-links{margin-top:auto;border-top:1px solid #eee7df;padding-top:18px}.photo-listing .group-links-label{margin:0 0 10px;font-size:12px;font-weight:700;color:var(--muted)}.group-links-buttons{display:flex;flex-wrap:wrap;gap:10px}.group-social-link{display:inline-flex;align-items:center;justify-content:space-between;gap:20px;min-height:44px;padding:9px 17px;border:1px solid #dfd5e5;border-radius:999px;background:#f6f1fa;color:var(--navy);font-size:14px;font-weight:700;text-decoration:none}.group-social-link:hover{background:#fde4d9;border-color:var(--orange)}.group-social-link>span:last-child{color:#a95720}.photo-listing .group-no-links{margin-top:auto;margin-bottom:0;padding-top:18px;border-top:1px solid #eee7df;font-size:12px;color:var(--muted)}.group-card{scroll-margin-top:24px}.photo-listing .card-body h2{overflow-wrap:anywhere}
 .activity-photo.has-photo{padding:0;background:#eee8df}.activity-photo.has-photo:before{display:none}.activity-photo.has-photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+
+.speaker-profile {
+  display: grid;
+  grid-template-columns: minmax(56px, 90px) minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+  padding: 14px;
+  margin: 16px 0 0;
+  border-radius: 14px;
+  background: #f6f1fa;
+}
+.speaker-profile img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+.photo-listing .speaker-profile h3 {
+  margin: 0 0 4px;
+  font-size: 17px;
+  line-height: 1.45;
+}
+.photo-listing .speaker-profile p { margin: 0 0 6px; font-size: 13px; }
+.photo-listing .speaker-profile p:last-child { margin-bottom: 0; }
+.photo-listing .speaker-profile-label { color: #5b4188; font-weight: 700; }
+.photo-listing .group-interview-link { margin: 16px 0 0; font-weight: 700; }
+.group-interview-link a { text-underline-offset: 4px; }
