@@ -638,13 +638,15 @@
   .news-banner .btn { flex: none; white-space: nowrap; }
   @media (max-width: 599px) { .news-banner { padding: 22px 18px; } .news-banner .btn { width: 100%; padding: 0 18px; font-size: 15px; letter-spacing: .04em; } }
 
-  /* 事後アンケート結果 */
+  /* 来場者数と参加者の声 */
   .survey-lead { margin: 10px 0 0; max-width: 740px; color: var(--muted); word-break: normal; line-break: normal; }
   .survey-stats { display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 24px; }
-  @media (min-width: 720px) { .survey-stats { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 480px) { .survey-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 960px) { .survey-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   .survey-stat { padding: 24px 22px; border-top: 5px solid var(--orange); text-align: center; }
-  .survey-stat:nth-child(2) { border-top-color: #8b6fd9; }
-  .survey-stat:nth-child(3) { border-top-color: #5aa894; }
+  .survey-stat-attendance { border-top-color: var(--navy-2); }
+  .survey-stat:nth-child(3) { border-top-color: #8b6fd9; }
+  .survey-stat:nth-child(4) { border-top-color: #5aa894; }
   .survey-stat-k { display: block; font-size: 13px; font-weight: 900; color: var(--muted); margin-bottom: 6px; }
   .survey-stat-v { display: block; font-family: "Fredoka", sans-serif; font-size: clamp(34px, 5vw, 44px); line-height: 1.1; color: var(--navy); }
   .survey-stat-v small { font-size: 18px; font-weight: 700; margin-left: 2px; }
@@ -666,6 +668,18 @@
   .survey-prose p { margin: 0; font-size: 14.5px; line-height: 1.85; color: var(--ink); word-break: normal; line-break: normal; }
   .survey-prose strong { color: var(--navy); }
   .survey-note { margin: 10px 0 0; font-size: 12px; color: var(--muted); text-align: right; }
+
+  /* 主催者コメント */
+  .organizer-comment-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 20px; }
+  @media (min-width: 760px) { .organizer-comment-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .organizer-comment { padding: clamp(20px, 4vw, 32px); border-top: 4px solid var(--script); }
+  .organizer-comment-lead { padding: clamp(22px, 5vw, 48px); border-top: 5px solid var(--orange); }
+  .organizer-comment h3 { margin: 0 0 12px; color: var(--navy); font-size: 20px; }
+  .organizer-comment-lead h3 { font-size: clamp(22px, 4vw, 30px); }
+  .organizer-comment p { margin: 0; word-break: normal; }
+  .organizer-comment p + p { margin-top: 1em; }
+  .organizer-comment-lead p { max-width: 78ch; }
+  .organizer-comment-pending { color: var(--muted); }
 
   /* イベント終了案内（ポップ仕様） */
   .hero-ended {
@@ -1128,16 +1142,20 @@
     </div>
   </section>
 
-  <!-- 開催後の声：事後アンケート結果 -->
+  <!-- 来場者数と参加者の声 -->
   <section id="survey" class="tone" aria-labelledby="survey-title">
     <svg class="tone-wave" viewBox="0 0 1440 35" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22C240 2 480 0 720 16S1200 34 1440 10V35H0Z" fill="#fffaf3"/></svg>
     <div class="wrap">
       <div class="head">
-        <span class="script reveal">Participant Survey</span>
-        <h2 id="survey-title" class="split">参加者の声・アンケート結果</h2>
+        <span class="script reveal">Event Highlights</span>
+        <h2 id="survey-title" class="split">数字と参加者の声で振り返るハロウィン</h2>
         <p class="survey-lead reveal">参加後アンケートでは、イベントを通して「学長との距離」や「大学への関わり方」に前向きな意識の変化が広がったことがわかりました。</p>
       </div>
       <div class="survey-stats">
+        <div class="panel survey-stat survey-stat-attendance box">
+          <span class="survey-stat-k">当日の参加者</span>
+          <span class="survey-stat-v">107<small>名</small></span>
+        </div>
         <div class="panel survey-stat box">
           <span class="survey-stat-k">イベント全体の満足度</span>
           <span class="survey-stat-v">95.7<small>%</small></span>
@@ -1167,7 +1185,39 @@
       <div class="survey-summary reveal">
         <p>「学長は遠い存在」「不満があっても変えられない」から、<strong>「解決策と一緒に届けてみよう」「自分も大学を良くする動きに関わりたい」へ。</strong>ハロウィンの一夜が、参加者の意識を前向きに動かすきっかけになりました。</p>
       </div>
-      <p class="survey-note">※ 那須学長と語る HALLOWEEN PARTY 事後アンケート（複数選択可）の集計結果より</p>
+      <p class="survey-note">※ 満足度・意識の変化・参加者の声は、事後アンケートの集計結果より</p>
+    </div>
+  </section>
+
+  <!-- 主催者コメント -->
+  <section id="organizer-comments" class="tone" aria-labelledby="organizer-comments-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="organizer-comments-title" class="split">主催者コメント</h2>
+      </div>
+      <article class="panel organizer-comment organizer-comment-lead box">
+        <h3>全体統括</h3>
+        <p>全体統括として本イベントを企画・運営した、工学部3回生の森岡凛（ドリー）です！ 那須学長や阿部理事、各サークルの幹部や岡大生の皆さんのご協力で、イベントを成功に収めることができました。本当にありがとうございます。皆さんにも、心から楽しんでいただけていたら嬉しいです。</p>
+        <p>企画のきっかけは、桃下村塾のメンバーや学部の友人から聞いてきた「もうちょっと岡大、こうならないかな〜」という身近な悩みです。AIでアプリや仕組みの試作品をつくりやすくなった今、文理を問わず、学生が悩みを実際に動く解決策にして、学長たちに提案できる場をつくりたいと思いました。ちょうどハロウィンの時期だったので、お菓子やジュースも用意し、気軽に参加しながら課題について真剣に考えられるパーティーにしました。</p>
+        <p>当日は、発表者の皆さんが「岡大をよりよくしたい」という熱量を持って、課題の発見から解決策までを質の高いプレゼンにまとめてくれました。全ての発表者が、岡大の方針を決める学長・理事ミーティングで再び提案する機会をいただき、いくつもの提案が岡大の公式サービスとして運用されることも決まりました。イベントをきっかけに岡大が少しずつ変わっていくことが、主催者として何より嬉しいです。</p>
+        <p>運営を通じて、人を巻き込む力も身につきました。私が関わるコミュニティすべてに告知し、電話や対面で一人ひとりに声をかけました。桃下村塾ではメンバーの成長も大切にしています。運営メンバーにも、自分のつながりの中で直接声をかけてもらい、進み具合を確かめながら呼びかけを続けた結果、当日は107名の方にご参加いただきました。一方で、直前の方針変更で予定が詰まり、スタッフに無理をさせてしまったことは反省点です。企画を組み立てる力と、最後までやり切るための調整力をもっと磨きたいと思います。</p>
+        <p>岡大初の公式ハロウィーンパーティーは、来年度も開催します。次回はさらに規模を広げ、岡大がよりよく変わっていくきっかけになるイベントにしたいです。ぜひまたご参加ください！ 改めて、ご協力くださった皆さん、本当にありがとうございました。</p>
+      </article>
+      <div class="organizer-comment-grid">
+        <article class="panel organizer-comment box">
+          <h3>渉外統括</h3>
+          <p>渉外統括を担当しました、大学院修士2回生、桃下村塾代表の越智祐介（村長）です！</p>
+          <p>今回は、那須学長をはじめ、参加してくださった学生団体の皆さんへのお声がけや、関係者間の調整を担当しました。多くの方々のご協力のおかげで、本イベントを実現できたこと、心より感謝しています。</p>
+          <p>私が今回、何より嬉しかったのは、イベント終了後も発表者の皆さんを学長・理事ミーティングという次の舞台につなげられたことです。学生の想いやアイデアが、実際に大学を動かすきっかけになる。そんな可能性を、今回のイベントを通じて実感しました。</p>
+          <p>また、桃下村塾という学生団体の可能性をさらに広げ、日頃からお世話になっている岡山大学に、少しでも恩返しができたのではないかと感じています。</p>
+          <p>これからも、学生と大学をつなぎ、一人ひとりの挑戦がより大きな価値を生み出すような機会を、桃下村塾としてつくり続けていきたいと思います。</p>
+          <p>改めまして、本イベントに関わってくださった皆さん、本当にありがとうございました！</p>
+        </article>
+        <article class="panel organizer-comment box">
+          <h3>装飾統括</h3>
+          <p class="organizer-comment-pending">はるかぜのコメントは後日掲載予定です。</p>
+        </article>
+      </div>
     </div>
   </section>
 
