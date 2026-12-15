@@ -4,7 +4,7 @@
 .leads-head .eyebrow { margin: 0; color: #d9661a; }
 .leads-head h2 { margin: 0 0 6px; color: var(--navy); font-size: clamp(25px, 3.6vw, 34px); letter-spacing: .06em; }
 .leads-head p:last-child { margin: 0; color: var(--muted); font-size: 15px; }
-.lead {
+.lead-card {
   --c: #ffd2a6; --cd: #d9661a; --pale: #fff6ec;
   position: relative;
   display: grid;
@@ -16,19 +16,19 @@
   background: #fff;
   box-shadow: 0 6px 0 var(--cd), 0 18px 34px #2b24531f;
 }
-.lead + .lead { margin-top: 46px; }
-.lead:nth-of-type(2) { --c: #d8c8fb; --cd: #8d6fcb; --pale: #f6f1ff; grid-template-columns: minmax(0, 1fr) 210px; }
-.lead:nth-of-type(3) { --c: #ffc6dc; --cd: #d5698f; --pale: #fff2f7; }
+.lead-card + .lead-card { margin-top: 46px; }
+.lead-card:nth-of-type(2) { --c: #d8c8fb; --cd: #8d6fcb; --pale: #f6f1ff; grid-template-columns: minmax(0, 1fr) 210px; }
+.lead-card:nth-of-type(3) { --c: #ffc6dc; --cd: #d5698f; --pale: #fff2f7; }
 /* 2人目は写真を右に置き、ジグザグに並べる */
-.lead:nth-of-type(2) .lead-who { order: 2; }
+.lead-card:nth-of-type(2) .lead-who { order: 2; }
 .lead-who { position: sticky; top: 108px; align-self: start; text-align: center; }
 .lead-photo { position: relative; padding: 9px 9px 26px; background: #fff; box-shadow: 0 10px 22px #2b245333; rotate: -3deg; }
-.lead:nth-of-type(2) .lead-photo { rotate: 3deg; }
+.lead-card:nth-of-type(2) .lead-photo { rotate: 3deg; }
 /* マスキングテープ */
 .lead-photo::before { content: ""; position: absolute; z-index: 1; left: 50%; top: -13px; width: 96px; height: 26px; translate: -50% 0; rotate: -4deg; background: repeating-linear-gradient(115deg, var(--c) 0 10px, #ffffffb3 10px 20px); box-shadow: 0 2px 3px #2b245324; }
 .lead-photo > img:first-child { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
 .lead-sweet { position: absolute; right: -30px; bottom: -24px; width: 76px; height: 76px; object-fit: contain; rotate: 12deg; filter: drop-shadow(0 5px 6px #2b245338); transition: transform .3s cubic-bezier(.2, 1.4, .4, 1); }
-.lead:hover .lead-sweet { transform: translateY(-6px) rotate(14deg); }
+.lead-card:hover .lead-sweet { transform: translateY(-6px) rotate(14deg); }
 .lead-name { margin-top: 22px; }
 .lead-role { display: inline-block; margin: 0; padding: 2px 14px; border-radius: 999px; background: var(--c); color: #2b2453; font-size: 13px; font-weight: 900; }
 .lead-who h3 { margin: 6px 0 0; color: var(--navy); font-size: 25px; line-height: 1.4; }
@@ -67,8 +67,8 @@
 .staff-photo img { width: 100%; height: auto; }
 
 @media (max-width: 760px) {
-  .lead, .lead:nth-of-type(2) { grid-template-columns: minmax(0, 1fr); padding: 26px 20px 24px; border-width: 5px; border-radius: 24px; }
-  .lead:nth-of-type(2) .lead-who { order: 0; }
+  .lead-card, .lead-card:nth-of-type(2) { grid-template-columns: minmax(0, 1fr); padding: 26px 20px 24px; border-width: 5px; border-radius: 24px; }
+  .lead-card:nth-of-type(2) .lead-who { order: 0; }
   .lead-who { position: static; display: flex; align-items: center; gap: 22px; text-align: left; }
   .lead-photo { flex: none; width: 108px; padding: 6px 6px 16px; }
   .lead-photo::before { width: 60px; height: 18px; top: -9px; }
@@ -77,7 +77,7 @@
   .lead-who h3 { font-size: 21px; }
   .lead-letter { margin-top: 30px; padding-top: 20px; }
   .lead-letter::before { top: -24px; font-size: 70px; }
-  .lead + .lead { margin-top: 34px; }
+  .lead-card + .lead-card { margin-top: 34px; }
 }
 @media (max-width: 599px) {
   .staff-main { padding-block: 52px 26px; }

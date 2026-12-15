@@ -28,8 +28,13 @@
     var card = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
     if (card && card.classList.contains('gc')) open(card, behavior);
   }
+  // 画像が読み込まれると位置がずれるので load でもう一度合わせる。ただし、利用者が先に読み進めたり別の団体をひらいたりしていたら動かさない
+  var touched = false;
+  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (type) {
+    window.addEventListener(type, function () { touched = true; }, { once: true, passive: true });
+  });
   fromHash('instant');
-  window.addEventListener('load', function () { fromHash('instant'); });
+  window.addEventListener('load', function () { if (!touched) fromHash('instant'); });
   window.addEventListener('hashchange', function () { fromHash(smooth); });
   // 同じ団体の目次をもう一度押したときは hashchange が起きないため、ここでひらき直す
   document.addEventListener('click', function (e) {
