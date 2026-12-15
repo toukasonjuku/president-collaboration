@@ -42,7 +42,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/groups/groups.css?v=3">
-<link rel="stylesheet" href="staff.css?v=8">
+<link rel="stylesheet" href="staff.css?v=9">
 <link rel="stylesheet" href="/assets/site-footer.css?v=1">
 <link rel="stylesheet" href="/assets/site-navigation.css?v=4">
 <link rel="stylesheet" href="/assets/page-hero.css?v=3">
@@ -90,40 +90,67 @@
   </section>
   <nav class="rope" aria-label="運営者一覧の目次">
       <div class="rope-track"><svg class="rope-line" viewBox="0 0 1000 34" preserveAspectRatio="none" aria-hidden="true"><path d="M-600 -60L0 4Q500 38 1000 4L1600 -60" vector-effect="non-scaling-stroke"/></svg><ul>
-      <li style="--y:27px;--r:-1.7deg"><a href="#members"><img src="/images/thumbs/toc-leads.webp" alt="" width="260" height="260" decoding="async"><b>統括の3人</b></a></li>
-      <li style="--y:33px;--r:1.4deg"><a href="#team"><img src="/images/thumbs/toc-team.webp" alt="" width="260" height="260" decoding="async"><b><span>運営</span><span>メンバー</span></b></a></li>
-      <li style="--y:36px;--r:-0.9deg"><a href="/#organizer-comments" data-go="page"><img src="/images/thumbs/toc-organizers.webp" alt="" width="260" height="260" decoding="async"><b><span>主催者</span><span>コメント</span></b></a></li>
-      <li style="--y:24px;--r:1.8deg"><a href="/groups/" data-go="page"><img src="/images/thumbs/speaker-toukasonjuku.webp" alt="" width="260" height="260" decoding="async"><b><span>発表団体と</span><span>発表者</span></b></a></li>
+      <li style="--y:26px;--r:-1.7deg"><a href="#members"><img src="/images/thumbs/toc-leads.webp?v=2" alt="" width="260" height="260" decoding="async"><b><span>統括3人の</span><span>コメント</span></b></a></li>
+      <li style="--y:34px;--r:1.4deg"><a href="#team"><img src="/images/thumbs/toc-team.webp" alt="" width="260" height="260" decoding="async"><b><span>運営</span><span>メンバー</span></b></a></li>
+      <li style="--y:26px;--r:1.8deg"><a href="/groups/" data-go="page"><img src="/images/thumbs/speaker-toukasonjuku.webp" alt="" width="260" height="260" decoding="async"><b><span>発表団体と</span><span>発表者</span></b></a></li>
       </ul></div>
     </nav>
   <div class="wrap staff-main">
-  <section aria-label="運営の統括">
-    <div id="members" class="staff-roles">
-      <article class="staff-role">
-        <img src="/images/sweets/sweets-pumpkin.png" alt="" width="130" height="130">
-        <div>
-          <p class="staff-role-label">全体統括</p>
-          <h2>森岡凛<span class="staff-nick">（ドリー）</span></h2>
-          <p class="staff-member-meta">工学部3回生</p>
-        </div>
-      </article>
-      <article class="staff-role">
-        <img src="/images/sweets/sweets-ghost-bat.png" alt="" width="220" height="138">
-        <div>
-          <p class="staff-role-label">渉外統括</p>
-          <h2>越智裕介<span class="staff-nick">（村長）</span></h2>
-          <p class="staff-member-meta">大学院修士2回生</p>
-        </div>
-      </article>
-      <article class="staff-role">
-        <img src="/images/sweets/sweets-lolli-pink.png" alt="" width="94" height="118">
-        <div>
-          <p class="staff-role-label">装飾統括</p>
-          <h2>村岡春風<span class="staff-nick">（はるかぜ）</span></h2>
-          <p class="staff-member-meta">GDP3回生</p>
-        </div>
-      </article>
+  <section class="leads" id="members" aria-labelledby="leads-title">
+    <div class="leads-head">
+      <p class="eyebrow">Messages</p>
+      <h2 id="leads-title">統括3人のコメント</h2>
+      <p>イベントを終えて、企画と運営をまとめた3人からのメッセージです。</p>
     </div>
+    <article class="lead" aria-labelledby="lead-dory">
+      <div class="lead-who">
+        <div class="lead-photo"><img src="/images/organizers/dory.webp" alt="森岡凛の写真" width="720" height="960" loading="lazy" decoding="async"><img class="lead-sweet" src="/images/sweets/sweets-pumpkin.png" alt="" width="130" height="130" loading="lazy" decoding="async"></div>
+        <div class="lead-name">
+          <p class="lead-role">全体統括</p>
+          <h3 id="lead-dory">森岡凛<span class="staff-nick">（ドリー）</span></h3>
+          <p class="lead-meta">工学部3回生</p>
+        </div>
+      </div>
+      <div class="lead-letter">
+        <p>全体統括として本イベントを企画・運営した、工学部3回生の森岡凛（ドリー）です！ 那須学長や阿部理事、各サークルの幹部や岡大生の皆さんのご協力で、イベントを成功に収めることができました。本当にありがとうございます。皆さんにも、心から楽しんでいただけていたら嬉しいです。</p>
+        <p>企画のきっかけは、桃下村塾のメンバーや学部の友人から聞いてきた「もうちょっと岡大、こうならないかな〜」という身近な悩みです。AIでアプリや仕組みの試作品をつくりやすくなった今、文理を問わず、学生が悩みを実際に動く解決策にして、学長たちに提案できる場をつくりたいと思いました。ちょうどハロウィンの時期だったので、お菓子やジュースも用意し、気軽に参加しながら課題について真剣に考えられるパーティーにしました。</p>
+        <p>当日は、発表者の皆さんが「岡大をよりよくしたい」という熱量を持って、課題の発見から解決策までを質の高いプレゼンにまとめてくれました。全ての発表者が、岡大の方針を決める学長・理事ミーティングで再び提案する機会をいただき、いくつもの提案が岡大の公式サービスとして運用されることも決まりました。イベントをきっかけに岡大が少しずつ変わっていくことが、主催者として何より嬉しいです。</p>
+        <p>運営を通じて、人を巻き込む力も身につきました。私が関わるコミュニティすべてに告知し、電話や対面で一人ひとりに声をかけました。桃下村塾ではメンバーの成長も大切にしています。運営メンバーにも、自分のつながりの中で直接声をかけてもらい、進み具合を確かめながら呼びかけを続けた結果、当日は107名の方にご参加いただきました。一方で、直前の方針変更で予定が詰まり、スタッフに無理をさせてしまったことは反省点です。企画を組み立てる力と、最後までやり切るための調整力をもっと磨きたいと思います。</p>
+        <p>岡大初の公式ハロウィーンパーティーは、来年度も開催します。次回はさらに規模を広げ、岡大がよりよく変わっていくきっかけになるイベントにしたいです。ぜひまたご参加ください！ 改めて、ご協力くださった皆さん、本当にありがとうございました。</p>
+      </div>
+    </article>
+    <article class="lead" aria-labelledby="lead-soncho">
+      <div class="lead-who">
+        <div class="lead-photo"><img src="/images/organizers/soncho.webp" alt="越智裕介の写真" width="720" height="960" loading="lazy" decoding="async"><img class="lead-sweet" src="/images/sweets/sweets-ghost-bat.png" alt="" width="220" height="138" loading="lazy" decoding="async"></div>
+        <div class="lead-name">
+          <p class="lead-role">渉外統括</p>
+          <h3 id="lead-soncho">越智裕介<span class="staff-nick">（村長）</span></h3>
+          <p class="lead-meta">大学院修士2回生</p>
+        </div>
+      </div>
+      <div class="lead-letter">
+        <p>渉外統括を担当しました、大学院修士2回生、桃下村塾代表の越智裕介（村長）です！</p>
+        <p>今回は、那須学長をはじめ、参加してくださった学生団体の皆さんへのお声がけや、関係者間の調整を担当しました。多くの方々のご協力のおかげで、本イベントを実現できたこと、心より感謝しています。</p>
+        <p>私が今回、何より嬉しかったのは、イベント終了後も発表者の皆さんを学長・理事ミーティングという次の舞台につなげられたことです。学生の想いやアイデアが、実際に大学を動かすきっかけになる。そんな可能性を、今回のイベントを通じて実感しました。</p>
+        <p>また、桃下村塾という学生団体の可能性をさらに広げ、日頃からお世話になっている岡山大学に、少しでも恩返しができたのではないかと感じています。</p>
+        <p>これからも、学生と大学をつなぎ、一人ひとりの挑戦がより大きな価値を生み出すような機会を、桃下村塾としてつくり続けていきたいと思います。</p>
+        <p>改めまして、本イベントに関わってくださった皆さん、本当にありがとうございました！</p>
+      </div>
+    </article>
+    <article class="lead" aria-labelledby="lead-harukaze">
+      <div class="lead-who">
+        <div class="lead-photo"><img src="/images/organizers/harukaze.webp" alt="村岡春風の写真" width="720" height="960" loading="lazy" decoding="async"><img class="lead-sweet" src="/images/sweets/sweets-lolli-pink.png" alt="" width="94" height="118" loading="lazy" decoding="async"></div>
+        <div class="lead-name">
+          <p class="lead-role">装飾統括</p>
+          <h3 id="lead-harukaze">村岡春風<span class="staff-nick">（はるかぜ）</span></h3>
+          <p class="lead-meta">GDP3回生</p>
+        </div>
+      </div>
+      <div class="lead-letter lead-soon">
+        <span class="lead-soon-script" aria-hidden="true">Coming soon...</span>
+        <p>はるかぜのコメントは後日掲載予定です。</p>
+      </div>
+    </article>
   </section>
 
   <section class="staff-team" id="team" aria-labelledby="staff-team-title">
@@ -132,13 +159,6 @@
       <img src="/images/organizers/toukasonjuku-team.webp" alt="イベントのスクリーンを背に、手で桃のポーズをとる桃下村塾メンバーの集合写真" width="1477" height="1108" loading="lazy" decoding="async">
     </figure>
   </section>
-  <div class="go-peek" id="speakers">
-    <img src="/images/president-idea.png" alt="" width="1280" height="1280" loading="lazy" decoding="async">
-    <a class="go go-main" href="/#organizer-comments">
-      <img class="go-sweet" src="/images/sweets/sweets-pumpkin.png" alt="" width="130" height="130" loading="lazy" decoding="async">
-      <span class="go-text"><small>イベントを終えて</small><b>主催者コメントを読む</b></span>
-    </a>
-  </div>
   </div>
 </main>
 <nav class="next-stop" aria-labelledby="next-stop-title">

@@ -1,39 +1,50 @@
 .staff-main { padding-block: 66px 34px; }
-.staff-roles {
+/* 統括3人のコメント：写真つきの手紙を、最初から全文ひらいて並べる */
+.leads-head { margin-bottom: 40px; text-align: center; }
+.leads-head .eyebrow { margin: 0; color: #d9661a; }
+.leads-head h2 { margin: 0 0 6px; color: var(--navy); font-size: clamp(25px, 3.6vw, 34px); letter-spacing: .06em; }
+.leads-head p:last-child { margin: 0; color: var(--muted); font-size: 15px; }
+.lead {
+  --c: #ffd2a6; --cd: #d9661a; --pale: #fff6ec;
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-}
-.staff-role {
-  --c: #ffd2a6;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 18px clamp(12px, 2vw, 20px);
-  border: 7px solid var(--c);
-  border-radius: 24px;
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: 0 44px;
+  padding: 36px 42px 34px;
+  border: 6px solid var(--c);
+  border-radius: 30px;
   background: #fff;
-  box-shadow: 0 12px 26px #2b245318;
+  box-shadow: 0 6px 0 var(--cd), 0 18px 34px #2b24531f;
 }
-.staff-role:nth-child(2) { --c: #d8c8fb; }
-.staff-role:nth-child(3) { --c: #ffc6dc; }
-.staff-role > img {
-  flex: none;
-  width: 74px;
-  height: 74px;
-  margin: -44px 0 -4px -6px;
-  object-fit: contain;
-  rotate: -8deg;
-  filter: drop-shadow(0 5px 6px #2b245338);
-  transition: transform .3s cubic-bezier(.2, 1.4, .4, 1);
-}
-.staff-role:hover > img { transform: translateY(-6px) rotate(14deg); }
-.staff-role > div { min-width: 0; }
-.staff-role-label { margin: 0; color: #5b4188; font-size: 14px; font-weight: 700; }
-.staff-role h2 { margin: 2px 0; color: var(--navy); font-size: clamp(21px, 2.3vw, 26px); }
+.lead + .lead { margin-top: 46px; }
+.lead:nth-of-type(2) { --c: #d8c8fb; --cd: #8d6fcb; --pale: #f6f1ff; grid-template-columns: minmax(0, 1fr) 210px; }
+.lead:nth-of-type(3) { --c: #ffc6dc; --cd: #d5698f; --pale: #fff2f7; }
+/* 2人目は写真を右に置き、ジグザグに並べる */
+.lead:nth-of-type(2) .lead-who { order: 2; }
+.lead-who { position: sticky; top: 108px; align-self: start; text-align: center; }
+.lead-photo { position: relative; padding: 9px 9px 26px; background: #fff; box-shadow: 0 10px 22px #2b245333; rotate: -3deg; }
+.lead:nth-of-type(2) .lead-photo { rotate: 3deg; }
+/* マスキングテープ */
+.lead-photo::before { content: ""; position: absolute; z-index: 1; left: 50%; top: -13px; width: 96px; height: 26px; translate: -50% 0; rotate: -4deg; background: repeating-linear-gradient(115deg, var(--c) 0 10px, #ffffffb3 10px 20px); box-shadow: 0 2px 3px #2b245324; }
+.lead-photo > img:first-child { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
+.lead-sweet { position: absolute; right: -30px; bottom: -24px; width: 76px; height: 76px; object-fit: contain; rotate: 12deg; filter: drop-shadow(0 5px 6px #2b245338); transition: transform .3s cubic-bezier(.2, 1.4, .4, 1); }
+.lead:hover .lead-sweet { transform: translateY(-6px) rotate(14deg); }
+.lead-name { margin-top: 22px; }
+.lead-role { display: inline-block; margin: 0; padding: 2px 14px; border-radius: 999px; background: var(--c); color: #2b2453; font-size: 13px; font-weight: 900; }
+.lead-who h3 { margin: 6px 0 0; color: var(--navy); font-size: 25px; line-height: 1.4; }
 .staff-nick { display: inline-block; font-size: .7em; white-space: nowrap; }
-.staff-member-meta { margin: 0; color: var(--ink); font-size: 14px; font-weight: 700; }
-.staff-team { margin-top: clamp(44px, 6vw, 68px); }
+.lead-meta { margin: 2px 0 0; color: var(--muted); font-size: 14px; font-weight: 700; }
+/* 本文：大きな引用符を添えた便箋 */
+.lead-letter { position: relative; padding-top: 30px; }
+.lead-letter::before { content: "“"; position: absolute; left: -6px; top: -34px; color: var(--c); font: 900 92px/1 Georgia, serif; }
+.lead-letter p { margin: 0 0 1em; font-size: 15px; line-height: 1.95; word-break: normal; line-break: strict; }
+.lead-letter p:last-child { margin-bottom: 0; }
+@media (min-width: 1000px) { .lead-letter:not(.lead-soon) { columns: 2; column-gap: 40px; column-rule: 2px dotted var(--c); } }
+.lead-soon { align-self: center; display: grid; place-content: center; min-height: 240px; margin-top: 10px; padding: 24px; border: 3px dashed var(--c); border-radius: 22px; background: var(--pale); text-align: center; }
+.lead-soon::before { content: none; }
+.lead-soon-script { color: #d5698f; font: 700 44px/1.2 "Caveat", cursive; }
+.lead-soon p { color: var(--muted); font-weight: 700; }
+.staff-team { margin-top: clamp(56px, 7vw, 84px); }
 .staff-team h2 { margin: 0 0 30px; color: var(--navy); text-align: center; }
 /* マスキングテープで貼った集合写真 */
 .staff-photo {
@@ -58,11 +69,22 @@
   box-shadow: 0 2px 4px #2b245324;
 }
 .staff-photo img { width: 100%; height: auto; }
-.staff-main .go-peek { margin-top: 30px; }
 
-@media (max-width: 860px) { .staff-roles { grid-template-columns: 1fr; gap: 26px; } }
+@media (max-width: 760px) {
+  .lead, .lead:nth-of-type(2) { grid-template-columns: minmax(0, 1fr); padding: 26px 20px 24px; border-width: 5px; border-radius: 24px; }
+  .lead:nth-of-type(2) .lead-who { order: 0; }
+  .lead-who { position: static; display: flex; align-items: center; gap: 22px; text-align: left; }
+  .lead-photo { flex: none; width: 108px; padding: 6px 6px 16px; }
+  .lead-photo::before { width: 60px; height: 18px; top: -9px; }
+  .lead-sweet { width: 52px; height: 52px; right: -20px; bottom: -16px; }
+  .lead-name { margin-top: 0; }
+  .lead-who h3 { font-size: 22px; }
+  .lead-letter { margin-top: 30px; padding-top: 20px; }
+  .lead-letter::before { top: -24px; font-size: 70px; }
+  .lead + .lead { margin-top: 34px; }
+}
 @media (max-width: 599px) {
   .staff-main { padding-block: 52px 26px; }
   .staff-photo { padding: 8px 8px 22px; }
 }
-@media (prefers-reduced-motion: reduce) { .staff-role > img { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .lead-sweet { transition: none; } }
