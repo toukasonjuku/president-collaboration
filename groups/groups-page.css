@@ -129,6 +129,20 @@
   .gc-foot .go-s { width: 100%; justify-content: space-between; }
   .gc-foot .gc-close { width: 100%; }
 }
+/* スマホ：閉じている団体は2列の小さな札にして、10団体をひと目で見渡せるようにする。押すと全幅でひらく */
+@media (max-width: 599px) {
+  .gc-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; }
+  .gc:not([open]) summary { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 7px; padding: 6px 6px 10px; }
+  .gc:not([open]) summary::after { top: 10px; right: 10px; width: 28px; height: 28px; translate: none; font-size: 14px; box-shadow: 0 2px 6px #2b245359; }
+  .gc:not([open]) .gc-photo { align-self: start; }
+  .gc:not([open]) .gc-photo img { height: auto; min-height: 0; aspect-ratio: 16 / 10; }
+  .gc:not([open]) .gc-head { padding: 0 4px; }
+  .gc:not([open]) .gc-catch { display: none; }
+  .gc:not([open]) h3 { font-size: 14px; line-height: 1.45; }
+  .gc:not([open]) .gc-faces { font-size: 11px; }
+  .gc:not([open]) .gc-faces img { width: 22px; height: 22px; }
+  .gc:not([open]) .gc-faces span { margin-left: 13px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .gc, .gc summary::after, .cast-tabs button, .sns-btn { transition: none; }
   .gc-body, .cast-panels.tabbed .speaker.on { animation: none; }

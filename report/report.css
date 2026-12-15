@@ -90,9 +90,11 @@
 .iv-name{font-size:19px;font-weight:900;color:var(--navy);line-height:1.5}
 .iv-reason{font-size:13.5px;color:var(--muted);line-height:1.8}
 .iv-reason-label{display:inline-block;margin-right:8px;padding:1px 8px;border-radius:6px;background:#fff3e8;color:#a95720;font-size:11.5px;font-weight:900;vertical-align:1px}
-.iv-tags{display:flex;flex-wrap:wrap;gap:6px}
+.iv-tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .iv-tag{display:inline-block;padding:3px 11px;border-radius:999px;background:#f4eefc;color:var(--navy);font-size:12px;font-weight:700}
 .iv-tag.award{background:linear-gradient(135deg,#ffcf9b,#ffe7a8);color:#7a380c;border:1px solid var(--orange);font-weight:900}
+/* 受賞カードの .award の余白や影が、同じ名前のタグに当たらないようにする */
+.iv-tags .iv-tag.award{padding:3px 11px;border-radius:999px;box-shadow:none}
 .iv-body{padding:4px 22px 22px;border-top:1px solid #eee7df;background:#fff}
 .iv-body dl{margin:0;display:grid;gap:16px;padding-top:18px}
 .iv-body dt{display:inline-block;padding:2px 10px;border-radius:999px;background:#fff3e8;font-size:12.5px;font-weight:900;color:#a95720;margin-bottom:6px}
@@ -135,7 +137,22 @@
 }
 .event-schedule li > span:first-child { font-weight: 700; }
 .event-guide-body p:last-child { margin-bottom: 0; }
+/* スマホ：写真は横にめくり、インタビューは閉じている間は名前とタグだけにして一覧を短くする */
 @media (max-width: 599px) {
+  .photo-grid.m-rail > figure { --m-w: 80%; }
+  .photo-grid.m-rail img { aspect-ratio: 4 / 3; }
+  .awards-grid.m-rail { align-items: start; }
+  .awards-grid.m-rail > .award { --m-w: 90%; padding: 20px 16px; }
+  .award-photo img { aspect-ratio: 1; }
+  .board-grid.m-rail { margin-bottom: 14px; }
+  .board-grid.m-rail > .board-card { --m-w: 84%; padding: 10px 10px 14px; }
+  .board-card figcaption { font-size: 13.5px; line-height: 1.7; }
+  .iv-card summary { gap: 6px; padding: 14px 50px 14px 16px; }
+  .iv-card summary:after { right: 12px; top: 13px; }
+  .iv-card:not([open]) .iv-reason { display: none; }
+  .iv-tags { flex-wrap: nowrap; overflow-x: auto; margin-right: -50px; padding-right: 50px; scrollbar-width: none; }
+  .iv-tags::-webkit-scrollbar { display: none; }
+  .iv-tag { flex: none; white-space: nowrap; }
   .event-schedule li { grid-template-columns: minmax(5.5rem, 7rem) 1fr; }
   .costume-gallery .photo-grid, .event-guide-body { padding-inline: 16px; }
 }
@@ -242,25 +259,31 @@
 }
 @media (max-width: 599px) {
   .sv-board { margin-inline: -8px; padding: 22px 14px 26px; border-radius: 26px; }
-  .sv-stats { gap: 18px 12px; }
-  .sv-stat { padding: 16px 12px 14px; border-width: 3px; border-radius: 18px; }
-  .sv-k { font-size: 12px; }
-  .sv-v { font-size: 36px; margin-bottom: 10px; }
-  .sv-stats { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .sv-count .sv-v { font-size: 52px; }
-  .sv-desc { font-size: 12.5px; }
-  /* 割合のカードは、左に数字、右に説明を並べて1行ずつ */
-  .sv-stat:not(.sv-count) { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "k k" "v d" "m m"; align-items: center; gap: 0 14px; }
-  .sv-stat:not(.sv-count) .sv-k { grid-area: k; }
-  .sv-stat:not(.sv-count) .sv-v { grid-area: v; margin: 4px 0 10px; }
-  .sv-stat:not(.sv-count) .sv-desc { grid-area: d; margin: 0 0 6px; }
-  .sv-stat:not(.sv-count) .sv-meter { grid-area: m; }
-  .sv-sweet { width: 56px; right: -6px; top: -22px; }
-  .sv-bubbles li { margin-left: 44px; padding: 9px 14px 10px; font-size: 14px; }
-  .sv-bubbles li::before { left: -44px; width: 36px; height: 36px; }
-  .sv-caption { margin-left: 44px; font-size: 13.5px; }
-  .sv-from, .sv-to { padding: 20px 14px 16px; }
-  .sv-from p, .sv-to p { font-size: 14.5px; }
-  .sv-shift-note { font-size: 15px; text-align: left; }
+  /* 4つの数字は2列×2段で、ひと目に収める */
+  .sv-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 10px; }
+  .sv-stat { padding: 13px 11px 12px; border-width: 3px; border-radius: 16px; }
+  .sv-k { font-size: 11.5px; line-height: 1.45; }
+  .sv-v { margin: 4px 0 9px; font-size: 32px; }
+  .sv-count .sv-v { font-size: 40px; }
+  .sv-meter { height: 9px; }
+  .sv-desc { margin-top: 8px; font-size: 11.5px; line-height: 1.6; }
+  .sv-sweet { width: 46px; right: -8px; top: -20px; }
+  /* 参加者の声は、横に流れる吹き出しの帯（指でも動かせる） */
+  .sv-voices { margin-top: 30px; gap: 22px; }
+  .sv-bubbles.m-flow { gap: 10px; margin-inline: -14px; padding: 6px 14px 10px; }
+  .sv-bubbles li { margin-left: 40px; padding: 8px 14px 9px; font-size: 13.5px; white-space: nowrap; }
+  .sv-bubbles li::before { left: -40px; width: 34px; height: 34px; }
+  .sv-caption { margin: 8px 0 0; font-size: 13px; }
+  .sv-caption.sv-caption-pre { margin: 0 0 6px; }
+  /* Before と After は横に並べて見比べる */
+  .sv-shift { position: relative; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 14px 10px; margin-top: 30px; padding-top: 44px; }
+  .sv-arrow { position: absolute; z-index: 2; left: 50%; top: 8px; width: 40px; height: 40px; translate: -50% 0; }
+  .sv-arrow::before { content: none; }
+  .sv-arrow img { width: 38px; }
+  .sv-from, .sv-to { height: 100%; padding: 18px 11px 13px; border-radius: 16px; }
+  .sv-en { left: 10px; top: -16px; font-size: 21px; }
+  .sv-from p, .sv-to p { font-size: 13px; line-height: 1.7; }
+  .sv-from small, .sv-to small { font-size: 12px; }
+  .sv-shift-note { margin-top: 4px; font-size: 14.5px; text-align: left; }
 }
 @media (prefers-reduced-motion: reduce) { .sv-arrow img { animation: none; } .sv-go .sv-meter i { transition: none; } }

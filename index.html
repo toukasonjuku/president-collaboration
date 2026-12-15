@@ -531,11 +531,40 @@
     background: var(--navy); color: #ffd97d; font-family: "Fredoka", sans-serif;
     font-size: 12px; font-weight: 700; letter-spacing: .08em;
   }
+
+  /* ---------- スマホだけの詰め方（PC・タブレットは上のまま）。横にめくる部品は assets/mobile.css ---------- */
+  @media (max-width: 599px) {
+    section { padding: 46px 0; }
+    .head { margin-bottom: 22px; }
+    .hero-art { height: 250px; }
+    .polaroids { height: 188px; max-width: 300px; }
+    /* 3つの狙い：横にめくるカード */
+    .aims.m-rail > .aim { --m-w: 80%; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "ic num" "h h" "p p"; align-items: center; column-gap: 12px; padding: 16px 18px 20px; border-radius: 20px; background: #fff; box-shadow: 0 6px 16px rgba(43, 36, 83, .1); }
+    .aim .ic { grid-area: ic; grid-row: auto; width: 50px; height: 50px; }
+    .aim .num { grid-area: num; }
+    .aim h3 { grid-area: h; }
+    .aim p { grid-area: p; }
+    .aim .ic svg { width: 30px; height: 30px; }
+    .aim .num { font-size: 22px; }
+    .aim h3 { margin: 2px 0 6px; font-size: 16px; }
+    .aim p { font-size: 13.5px; line-height: 1.75; }
+    /* 当日の様子への4つの入口：2列の札 */
+    .report-points { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 20px; }
+    .report-points a { flex-direction: column; align-items: flex-start; gap: 6px; padding: 10px 10px 12px; border-radius: 16px; font-size: 13px; line-height: 1.45; }
+    .report-points a::after { content: none; }
+    .report-points img { width: 38px; height: 38px; }
+    /* 学長・理事ミーティング：写真を横にめくる（自動で送る） */
+    .home-board-photos.m-rail { gap: 14px; margin-top: 18px; padding-top: 24px; }
+    .home-board-photos.m-rail > .box { --m-w: 86%; }
+    .go-peek { padding-top: 66px; }
+    .go-peek > img { width: 128px; height: 128px; }
+  }
 </style>
 <noscript><style>.intro{display:none!important}.ch,.reveal,.box,.hero .fv,.hero .art-in{opacity:1!important;transform:none!important;animation:none!important}</style></noscript>
-<link rel="stylesheet" href="/assets/site-footer.css?v=1">
-<link rel="stylesheet" href="/assets/site-navigation.css?v=5">
-<link rel="stylesheet" href="/assets/site-links.css?v=2">
+<link rel="stylesheet" href="/assets/site-footer.css?v=2">
+<link rel="stylesheet" href="/assets/site-navigation.css?v=6">
+<link rel="stylesheet" href="/assets/site-links.css?v=3">
+<link rel="stylesheet" href="/assets/mobile.css?v=1">
 </head>
 <body id="top">
 
@@ -677,7 +706,7 @@
         <span class="script reveal">Purpose</span>
         <h2 id="purpose-title" class="split">このイベントの<span class="big">3</span>つの狙い</h2>
       </div>
-      <div class="aims">
+      <div class="aims m-rail" aria-label="このイベントの3つの狙い">
         <article class="aim box">
           <div class="ic" aria-hidden="true"><svg viewBox="0 0 44 44" fill="none" stroke="#3b3159" stroke-width="2" stroke-linejoin="round"><path d="M22 6C12 6 4 12.5 4 20.5c0 4.5 2.5 8.5 6.4 11.2L8.5 39l8.8-4.5c1.5.3 3.1.5 4.7.5 10 0 18-6.5 18-14.5S32 6 22 6z"/><circle cx="14.5" cy="20.5" r="1.8" fill="#3b3159"/><circle cx="22" cy="20.5" r="1.8" fill="#3b3159"/><circle cx="29.5" cy="20.5" r="1.8" fill="#3b3159"/></svg></div>
           <div class="num">01</div>
@@ -738,7 +767,7 @@
         <h2 id="board-title" class="split"><span>学長・</span><span>理事ミーティングで</span>提案しました！</h2>
         <p class="home-section-lead">ハロウィンパーティーで生まれたアイデアをもとに、発表者たちは後日、那須学長と理事の皆さんに改めて提案しました。</p>
       </div>
-      <div class="home-board-photos">
+      <div class="home-board-photos m-rail" data-m-auto aria-label="学長・理事ミーティングの写真">
         <div class="box"><figure class="snap">
           <img src="/images/board-meeting/80740.jpg" alt="学長・理事ミーティングで桃下村塾の学生2人が提案する様子" width="1024" height="768" loading="lazy" decoding="async">
           <figcaption><b>桃下村塾</b>岡大生の「あったらいいな」をこれからもカタチに。</figcaption>
@@ -1173,5 +1202,6 @@
 })();
 </script>
 <script src="/assets/tabs.js"></script>
+<script src="/assets/mobile.js?v=1"></script>
 </body>
 </html>

@@ -42,11 +42,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/groups/groups.css?v=4">
-<link rel="stylesheet" href="report.css?v=8">
-<link rel="stylesheet" href="/assets/site-footer.css?v=1">
-<link rel="stylesheet" href="/assets/site-navigation.css?v=5">
-<link rel="stylesheet" href="/assets/page-hero.css?v=4">
-<link rel="stylesheet" href="/assets/site-links.css?v=2">
+<link rel="stylesheet" href="report.css?v=10">
+<link rel="stylesheet" href="/assets/site-footer.css?v=2">
+<link rel="stylesheet" href="/assets/site-navigation.css?v=6">
+<link rel="stylesheet" href="/assets/page-hero.css?v=5">
+<link rel="stylesheet" href="/assets/site-links.css?v=3">
+<link rel="stylesheet" href="/assets/mobile.css?v=1">
 </head>
 <body>
 <a class="skip" href="#main">本文へ</a>
@@ -143,7 +144,7 @@
     </div>
 
     <h3 class="sub-head">発表の様子</h3>
-    <div class="photo-grid">
+    <div class="photo-grid m-rail" data-m-auto aria-label="発表の様子の写真">
       <figure>
         <img src="/images/report/opening.jpg" alt="「HALLOWEEN PARTY」と映し出されたスクリーンの前で、仮装した司会者が進行する様子" width="900" height="1200" loading="lazy" decoding="async">
         <figcaption>オープニング。ステージまわりも仮装でいっぱい</figcaption>
@@ -224,8 +225,8 @@
       </div>
       <img class="head-sweets" src="/images/sweets/sweets-wrap-purple.png" alt="" width="118" height="155" aria-hidden="true">
     </div>
-    <div class="awards-grid">
-      <article class="award">
+    <div class="awards-grid m-rail" data-m-names aria-label="受賞者">
+      <article class="award" data-m-label="仮装大賞">
         <p class="award-label">BEST COSTUME</p>
         <h3>仮装大賞</h3>
         <span class="award-winner">所属団体：桃下村塾 ／ 受賞者：レッドさん（コナン）</span>
@@ -238,7 +239,7 @@
           「中高生に間違われることが多い人生なので、この仮装を選びました。実際に着てみたら、悲しいことにめっちゃ似合ってると思いました。蝶ネクタイ、ありがとうございます！」
         </blockquote>
       </article>
-      <article class="award award-president">
+      <article class="award award-president" data-m-label="学長賞">
         <p class="award-label">PRESIDENT'S AWARD</p>
         <h3>学長賞</h3>
         <span class="award-winner">発表団体：WIZARDS ／ 登壇者：森純名さん</span>
@@ -478,7 +479,7 @@
       </div>
       <img class="head-sweets" src="/images/sweets/sweets-pumpkin.png" alt="" width="130" height="130" aria-hidden="true">
     </div>
-    <div class="board-grid">
+    <div class="board-grid m-rail" data-m-auto aria-label="学長理事ミーティングの写真">
       <figure class="board-card">
         <img src="/images/board-meeting/80740.jpg" alt="学長理事ミーティングで、「岡大生の『あったらいいな』をこれからもカタチに。」のスライドを映してプレゼンする桃下村塾の学生と、耳を傾ける那須学長・理事ら" width="1024" height="768" loading="lazy" decoding="async">
         <figcaption>桃下村塾も登壇し、「岡大生の『あったらいいな』をこれからもカタチに。」をテーマに、那須学長・理事へ直接提案しました。</figcaption>
@@ -542,7 +543,7 @@
           <h3>ほかにも広がった前向きな変化</h3>
         </div>
         <div class="sv-group">
-          <ul class="sv-bubbles">
+          <ul class="sv-bubbles m-flow">
             <li>「学内の課題や他の団体の悩みを知ることができた」</li>
             <li>「課題を解決策とセットで考えられるようになった」</li>
             <li>「大学に意見を伝えてもいいと思えるようになった」</li>
@@ -551,7 +552,7 @@
         </div>
         <div class="sv-group sv-group-next">
           <p class="sv-caption sv-caption-pre">また、他団体・他学部の学生とのつながりや、</p>
-          <ul class="sv-bubbles">
+          <ul class="sv-bubbles m-flow">
             <li>「次は自分も発表してみたい」</li>
             <li>「伝える自信がついた」</li>
           </ul>
@@ -665,4 +666,5 @@
 })();
 </script>
 <script src="/assets/page-hero.js"></script>
+<script src="/assets/mobile.js?v=1"></script>
 </body></html>
