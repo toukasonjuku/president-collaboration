@@ -479,15 +479,12 @@
   .letter-text { min-width: 0; }
   .letter-text p { margin: 0 0 .9em; font-size: 14.5px; line-height: 1.85; letter-spacing: .02em; word-break: normal; overflow-wrap: anywhere; }
   .letter-pager { display: none; }
-  .letter-soon { text-align: center; text-wrap: balance; }
-  .letter-soon .script { margin: 12px 0 22px; font-size: 44px; }
   @media (min-width: 760px) {
     .letter { grid-template-columns: 204px minmax(0, 1fr); gap: 28px; }
     .letter-photo { width: 176px; margin-bottom: 18px; }
     .letter-who h3 { font-size: 22px; letter-spacing: 0; white-space: nowrap; }
     .letter-photo .organizer-photo { aspect-ratio: 3 / 4; }
     .letter-text { columns: 2; column-gap: 34px; column-rule: 2px dotted var(--c); }
-    .letter-text:has(.letter-soon) { columns: auto; align-self: center; }
     .letter-text > .letter-page:last-child > p:last-child { margin-bottom: 0; }
   }
   @media (max-width: 759px) {
@@ -836,7 +833,14 @@
             </div>
           </div>
           <div class="letter-text">
-            <div class="letter-page letter-soon"><span class="script" aria-hidden="true">Coming soon...</span><p>はるかぜのコメントは後日掲載予定です。</p></div>
+            <div class="letter-page"><p>装飾統括を担当しました、GDP3回生・桃下村塾副代表の村岡春風（はるかぜ）です！</p><p>この度は、ハロウィンパーティーにお越しいただき、ありがとうございました。<br>那須学長や阿部理事各団体の皆様をはじめ、多くの方々のお力添えがあったからこそこのイベントを実現することができました。そして何より、当日仮装をして参加してくださった皆さん本当にありがとうございました。</p></div>
+            <div class="letter-page"><p>私が装飾統括として最も意識したのは、「堅くなりすぎない空間づくり」です。学長を前に意見を交わす機会は、どうしてもかしこまった雰囲気になりがちですが、今回は学生が主体となって率直に意見をぶつけ合い学生同士の交流の輪を広げる場にしたいという思いから、誰もが自然体で楽しめる空間づくりを目指しました。</p><p>装飾では、ハロウィンらしいオレンジと紫を基調に風船を使って会場を華やかに彩りました。また、照明を少し落としキャンドルの明かりを取り入れることで遊び心のある非日常的な空間を演出しました。</p></div>
+            <div class="letter-page"><p>仮装をしてハロウィンの装飾に囲まれながら意見を交わすというこれまでにない新しい試みでしたが、イベント終了後に「楽しかった」「面白かった」という声をたくさんいただき、このイベントを開催した意義を改めて感じることができました。</p><p>ご参加いただいた皆さん、そして開催に携わってくださったすべての方々に心より感謝申し上げます。ありがとうございました！</p></div>
+          </div>
+          <div class="letter-pager">
+            <button type="button" data-step="-1" aria-label="前のページへ">←</button>
+            <span><b class="letter-now">1</b> / 3</span>
+            <button type="button" data-step="1" aria-label="次のページへ">→</button>
           </div>
         </article>
       </div>

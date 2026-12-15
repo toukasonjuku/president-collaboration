@@ -39,11 +39,7 @@
 .lead-letter::before { content: "“"; position: absolute; left: -6px; top: -34px; color: var(--c); font: 900 92px/1 Georgia, serif; }
 .lead-letter p { margin: 0 0 1em; font-size: 15px; line-height: 1.95; word-break: normal; line-break: strict; }
 .lead-letter p:last-child { margin-bottom: 0; }
-@media (min-width: 1000px) { .lead-letter:not(.lead-soon) { columns: 2; column-gap: 40px; column-rule: 2px dotted var(--c); } }
-.lead-soon { align-self: center; display: grid; place-content: center; min-height: 240px; margin-top: 10px; padding: 24px; border: 3px dashed var(--c); border-radius: 22px; background: var(--pale); text-align: center; }
-.lead-soon::before { content: none; }
-.lead-soon-script { color: #d5698f; font: 700 44px/1.2 "Caveat", cursive; }
-.lead-soon p { color: var(--muted); font-weight: 700; }
+@media (min-width: 1000px) { .lead-letter { columns: 2; column-gap: 40px; column-rule: 2px dotted var(--c); } }
 .staff-team { margin-top: clamp(56px, 7vw, 84px); }
 .staff-team h2 { margin: 0 0 30px; color: var(--navy); text-align: center; }
 /* マスキングテープで貼った集合写真 */
@@ -78,7 +74,7 @@
   .lead-photo::before { width: 60px; height: 18px; top: -9px; }
   .lead-sweet { width: 52px; height: 52px; right: -20px; bottom: -16px; }
   .lead-name { margin-top: 0; }
-  .lead-who h3 { font-size: 22px; }
+  .lead-who h3 { font-size: 21px; }
   .lead-letter { margin-top: 30px; padding-top: 20px; }
   .lead-letter::before { top: -24px; font-size: 70px; }
   .lead + .lead { margin-top: 34px; }
