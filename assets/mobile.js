@@ -2,7 +2,8 @@
    ・.m-rail  横にめくるレールに点（ページ送り）を付ける。data-m-auto があれば写真を自動で送る。
              data-m-names があれば、点の代わりに各項目の data-m-label を名前のボタンにして、レールの上に置く
    ・.m-flow  中身を自動で横に流す。指で動かすと少し止まり、止める・再開するボタンも付ける
-   ・.m-clamp 長い文章を途中まで見せ、「続きを読む」で開く
+   ・.m-scroll 長い文章を高さを決めた枠に入れ、枠の中で上下にスクロールして読む。
+             続きがあるうちは下端をぼかし、「スクロールして続きを読む」を添える
    PC・タブレット幅や、JavaScript が動かないときは、すべて普通に表示される。 */
 (function () {
   var phoneQuery = window.matchMedia('(max-width: 599px)');
@@ -147,26 +148,34 @@
     onPhoneChange(function () { if (!isPhone()) flow.scrollLeft = 0; loop(); });
   });
 
-  // ---- 長い文章をたたむ ----
-  document.querySelectorAll('.m-clamp').forEach(function (box, i) {
-    if (!box.id) box.id = 'm-clamp-' + (i + 1);
-    var more = document.createElement('button');
-    more.type = 'button';
-    more.className = 'm-more';
-    more.setAttribute('aria-controls', box.id);
-    function set(open) {
-      box.classList.toggle('m-clamped', !open && isPhone());
-      more.hidden = !isPhone();
-      more.setAttribute('aria-expanded', open ? 'true' : 'false');
-      more.textContent = open ? '閉じる' : '続きを読む';
+  // ---- 枠の中で上下にスクロールする長文 ----
+  document.querySelectorAll('.m-scroll').forEach(function (box) {
+    var hint = document.createElement('p');
+    hint.className = 'm-scroll-hint';
+    hint.setAttribute('aria-hidden', 'true');
+    hint.textContent = 'スクロールして続きを読む';
+    box.parentNode.insertBefore(hint, box.nextSibling);
+    function update() {
+      var more = isPhone() && box.scrollHeight - box.clientHeight - box.scrollTop > 4;
+      box.classList.toggle('m-scroll-more', more);
+      hint.classList.toggle('m-done', !more);
     }
-    more.addEventListener('click', function () {
-      var open = more.getAttribute('aria-expanded') !== 'true';
-      set(open);
-      if (!open) box.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-    });
-    box.parentNode.insertBefore(more, box.nextSibling);
-    set(false);
-    onPhoneChange(function () { set(more.getAttribute('aria-expanded') === 'true'); });
+    function setup() {
+      // スマホでは、指が届かない人もキーボードで枠の中を読めるようにする
+      if (isPhone()) {
+        box.setAttribute('tabindex', '0');
+        box.setAttribute('role', 'region');
+        box.setAttribute('aria-label', box.getAttribute('data-m-label') || '本文');
+      } else {
+        box.removeAttribute('tabindex');
+        box.removeAttribute('role');
+        box.removeAttribute('aria-label');
+      }
+      update();
+    }
+    box.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    onPhoneChange(setup);
+    setup();
   });
 })();
