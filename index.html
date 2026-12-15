@@ -599,7 +599,72 @@
     word-break: normal; line-break: normal;
   }
   .award-quote-costume { border-left-color: var(--orange); }
-  .award p { word-break: normal; line-break: normal; }</style>
+  .award p { word-break: normal; line-break: normal; }
+
+  /* 当日の様子（集合写真）→ /report/ への導線 */
+  .report-teaser { display: grid; gap: 28px; align-items: center; }
+  @media (min-width: 860px) { .report-teaser { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 40px; } }
+  .report-photo { margin: 0; padding: 12px 12px 16px; transform: rotate(-1.2deg); }
+  .report-photo img { width: 100%; height: auto; border-radius: 14px; }
+  .report-photo figcaption { margin-top: 10px; text-align: center; font-size: 14px; font-weight: 700; color: var(--navy); }
+  .report-text h3 { margin: 0 0 12px; font-size: clamp(20px, 4.6vw, 26px); line-height: 1.6; color: var(--navy); }
+  .report-text p { margin: 0 0 22px; color: var(--muted); word-break: normal; line-break: normal; }
+  .report-points { list-style: none; margin: 0 0 26px; padding: 0; display: grid; gap: 10px; }
+  .report-points li { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: #fff; border-radius: 14px; box-shadow: 0 4px 14px rgba(43, 36, 83, .06); font-weight: 700; color: var(--navy); font-size: 15px; }
+  .report-points img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; object-position: center 25%; flex: none; }
+  @media (max-width: 599px) { .report-text .btn { width: 100%; padding: 0 18px; font-size: 15px; letter-spacing: .04em; } }
+
+  /* 開催後の展開：学長理事ミーティング・公式ニュース */
+  .board-lead { margin: 10px 0 0; max-width: 720px; color: var(--muted); word-break: normal; line-break: normal; }
+  .board-grid { display: grid; grid-template-columns: 1fr; gap: 22px; margin-bottom: 24px; }
+  @media (min-width: 720px) { .board-grid { grid-template-columns: repeat(2, 1fr); } }
+  .board-card { margin: 0; padding: 14px 14px 18px; display: flex; flex-direction: column; }
+  .board-card img { width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; object-position: center 22%; border-radius: 14px; }
+  .board-card figcaption { margin-top: 12px; padding: 0 4px; font-size: 14.5px; font-weight: 700; color: var(--ink); line-height: 1.75; word-break: normal; line-break: normal; }
+  .news-banner {
+    display: flex; flex-direction: column; gap: 18px; padding: 26px 28px;
+    background: linear-gradient(135deg, #241d48 0%, #342964 100%); color: #fff;
+    border: 2px solid rgba(245, 137, 58, .55);
+  }
+  @media (min-width: 800px) { .news-banner { flex-direction: row; align-items: center; justify-content: space-between; } }
+  .news-tag {
+    display: inline-block; margin-bottom: 8px; padding: 3px 12px; border-radius: 999px;
+    background: rgba(245, 137, 58, .22); border: 1px solid var(--orange); color: #ffd3a8;
+    font-size: 12px; font-weight: 900; letter-spacing: .08em;
+  }
+  .news-banner h3 { margin: 0 0 6px; font-size: clamp(18px, 3.6vw, 22px); color: #fff; }
+  .news-banner p { margin: 0; font-size: 14.5px; color: #e6dff5; word-break: normal; line-break: normal; }
+  .news-banner .btn { flex: none; white-space: nowrap; }
+  @media (max-width: 599px) { .news-banner { padding: 22px 18px; } .news-banner .btn { width: 100%; padding: 0 18px; font-size: 15px; letter-spacing: .04em; } }
+
+  /* 事後アンケート結果 */
+  .survey-lead { margin: 10px 0 0; max-width: 740px; color: var(--muted); word-break: normal; line-break: normal; }
+  .survey-stats { display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 24px; }
+  @media (min-width: 720px) { .survey-stats { grid-template-columns: repeat(3, 1fr); } }
+  .survey-stat { padding: 24px 22px; border-top: 5px solid var(--orange); text-align: center; }
+  .survey-stat:nth-child(2) { border-top-color: #8b6fd9; }
+  .survey-stat:nth-child(3) { border-top-color: #5aa894; }
+  .survey-stat-k { display: block; font-size: 13px; font-weight: 900; color: var(--muted); margin-bottom: 6px; }
+  .survey-stat-v { display: block; font-family: "Fredoka", sans-serif; font-size: clamp(34px, 5vw, 44px); line-height: 1.1; color: var(--navy); }
+  .survey-stat-v small { font-size: 18px; font-weight: 700; margin-left: 2px; }
+  .survey-stat-desc { margin: 8px 0 0; font-size: 13.5px; font-weight: 700; color: var(--ink); line-height: 1.65; word-break: normal; line-break: normal; }
+  .survey-grid { display: grid; grid-template-columns: 1fr; gap: 22px; margin-bottom: 22px; }
+  .survey-card { padding: 26px 28px; }
+  .survey-tag {
+    display: inline-block; margin-bottom: 8px; padding: 3px 12px; border-radius: 999px;
+    background: var(--lav); color: var(--navy); font-size: 11.5px; font-weight: 900; letter-spacing: .08em;
+  }
+  .survey-card h3 { margin: 0 0 14px; font-size: 21px; color: var(--navy); }
+  .survey-summary {
+    padding: 22px 26px; background: var(--cream); border-left: 5px solid var(--orange);
+    border-radius: 18px; box-shadow: 0 8px 22px rgba(43, 36, 83, .06);
+  }
+  .survey-summary p { margin: 0; font-size: 15px; line-height: 1.85; color: var(--ink); font-weight: 700; word-break: normal; line-break: normal; }
+  .survey-summary strong { color: var(--orange-d); }
+  .survey-prose { display: grid; gap: 14px; }
+  .survey-prose p { margin: 0; font-size: 14.5px; line-height: 1.85; color: var(--ink); word-break: normal; line-break: normal; }
+  .survey-prose strong { color: var(--navy); }
+  .survey-note { margin: 10px 0 0; font-size: 12px; color: var(--muted); text-align: right; }</style>
 <noscript><style>.intro{display:none!important}.ch,.reveal,.box,.hero .fv,.hero .art-in{opacity:1!important;transform:none!important;animation:none!important}</style></noscript>
 <link rel="stylesheet" href="/assets/site-footer.css?v=1">
 <link rel="stylesheet" href="/assets/site-navigation.css?v=1">
@@ -678,6 +743,7 @@
     <div class="wrap">
       <a href="groups/">発表団体紹介 <span aria-hidden="true">↗</span></a>
       <a href="staff/">運営者一覧 <span aria-hidden="true">↗</span></a>
+      <a href="report/">当日の様子・インタビュー <span aria-hidden="true">↗</span></a>
     </div>
   </nav>
 </header>
@@ -731,8 +797,147 @@
     <svg class="hero-wave" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60C180 20 360 10 560 40S900 100 1100 70 1360 20 1440 30V110H0Z" fill="#fbf6ee"/></svg>
   </section>
 
+  <!-- 当日の様子（集合写真） -->
+  <section id="report" aria-labelledby="report-title">
+    <div class="wrap">
+      <div class="head">
+        <span class="script reveal">Event Report</span>
+        <h2 id="report-title" class="split">当日の様子をお届け！</h2>
+      </div>
+      <div class="report-teaser">
+        <figure class="panel report-photo box">
+          <img src="images/report/group-photo.jpg" alt="ハロウィンの映像が映るスクリーンの前で、仮装した学生たちと金色のマントを羽織った那須学長がハートポーズで並ぶ集合写真" width="1200" height="700" loading="lazy" decoding="async">
+          <figcaption>学長コラボに集まったみんなで集合写真！</figcaption>
+        </figure>
+        <div class="report-text reveal">
+          <h3>仮装した学生と那須学長が<br>集まった、ハロウィンの夜。</h3>
+          <p>当日の写真と、発表した団体へのインタビューをまとめた特設ページを公開しました。</p>
+          <ul class="report-points">
+            <li><img src="images/report/president.jpg" alt="" width="901" height="1200" loading="lazy" decoding="async">金色のマントで登場した那須学長</li>
+            <li><img src="images/report/presentation-2.jpg" alt="" width="1200" height="675" loading="lazy" decoding="async">発表や仮装など、当日の写真</li>
+            <li><img src="images/report/venue.jpg" alt="" width="1200" height="904" loading="lazy" decoding="async">11団体の発表者インタビュー</li>
+          </ul>
+          <a class="btn" href="report/"><svg class="pk" aria-hidden="true" style="color:#2b2453"><use href="#i-pk"/></svg>当日の様子・インタビューを見る<svg class="arr" aria-hidden="true"><use href="#i-arr"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 表彰 -->
+  <section id="awards" class="tone" aria-labelledby="awards-title">
+    <svg class="tone-wave" viewBox="0 0 1440 35" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22C240 2 480 0 720 16S1200 34 1440 10V35H0Z" fill="#fffaf3"/></svg>
+    <div class="wrap">
+      <div class="head">
+        <span class="script reveal">Awards</span>
+        <h2 id="awards-title" class="split">受賞者のご紹介</h2>
+        <p class="reveal">「表彰・閉会」にて、仮装大賞と学長賞が贈られました！</p>
+      </div>
+      <div class="awards-grid">
+        <article class="panel award box">
+          <p class="award-label">BEST COSTUME</p>
+          <h3>仮装大賞</h3>
+          <span class="award-winner">所属団体：桃下村塾 ／ 受賞者：レッドさん（コナン）</span>
+          <figure class="award-photo">
+            <img src="images/costume-award-red.jpg" alt="写真左がコナンの仮装をした仮装大賞受賞者のレッドさん、右が那須学長のツーショット" width="1024" height="1366" loading="lazy" decoding="async">
+            <figcaption>写真左：レッドさん（コナン）／右：那須学長</figcaption>
+          </figure>
+          <p>一番仮装が目立ち、会場の視線を集めてハロウィンの夜を盛り上げた仮装が選ばれました。</p>
+          <blockquote class="award-quote award-quote-costume">
+            「中高生に間違われることが多い人生なので、この仮装を選びました。実際に着てみたら、悲しいことにめっちゃ似合ってると思いました。蝶ネクタイ、ありがとうございます！」
+          </blockquote>
+        </article>
+        <article class="panel award award-president box">
+          <p class="award-label">PRESIDENT'S AWARD</p>
+          <h3>学長賞</h3>
+          <span class="award-winner">発表団体：WIZARDS ／ 登壇者：森純名さん</span>
+          <figure class="award-photo">
+            <img src="images/president-award-mori.jpg" alt="学長賞の表彰状と目録を手に笑顔を見せる、WIZARDSの森純名さん" width="1200" height="1594" loading="lazy" decoding="async">
+          </figure>
+          <p>一番提案にインパクトがあり、大学全体の課題へとつながる視点が評価されました。</p>
+          <blockquote class="award-quote">
+            「受賞を励みに、身近な視点が誰かの役に立つと実感しました。発表で終わらせず、提案の実現に向け行動します。」
+          </blockquote>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 開催後の展開：学長理事ミーティング -->
+  <section id="board-meeting" aria-labelledby="board-title">
+    <svg class="tone-wave" viewBox="0 0 1440 35" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22C240 2 480 0 720 16S1200 34 1440 10V35H0Z" fill="#fbf6ee"/></svg>
+    <div class="wrap">
+      <div class="head">
+        <span class="script reveal">After the Event</span>
+        <h2 id="board-title" class="split">学長理事ミーティングで提案しました！</h2>
+        <p class="board-lead reveal">イベントで終わらせない。ハロウィンパーティーで学生から出た提案を、後日開催された「学長理事ミーティング」の場でも直接プレゼンしました！</p>
+      </div>
+      <div class="board-grid">
+        <figure class="panel board-card box">
+          <img src="images/board-meeting/79933.jpg" alt="学長理事ミーティングで、スライドを映しながら大学生活への不安や課題をプレゼンする桃下村塾の学生と、耳を傾ける那須学長・理事ら" width="1024" height="768" loading="lazy" decoding="async">
+          <figcaption>入学前後の不安やキャンパスでの課題について、スライドをもとに那須学長・理事へ直接提案しました。</figcaption>
+        </figure>
+        <figure class="panel board-card box">
+          <img src="images/board-meeting/80502.jpg" alt="学長理事ミーティングで、留学生の部活動受け入れに関する課題をプレゼンするWIZARDSの森純名さん" width="768" height="1024" loading="lazy" decoding="async">
+          <figcaption>学長賞を受賞したWIZARDSも登壇し、留学生の部活動受け入れに向けた仕組みづくりを提案しました。</figcaption>
+        </figure>
+      </div>
+      <aside class="panel news-banner box" aria-label="岡山大学公式ホームページ掲載のお知らせ">
+        <div>
+          <span class="news-tag">OFFICIAL NEWS</span>
+          <h3>岡山大学公式ホームページで取り上げられました！</h3>
+          <p>イベントの取り組みや学生からの提案が、岡山大学公式HPのニュースとして掲載されています。</p>
+        </div>
+        <a class="btn" href="https://www.okayama-u.ac.jp/tp/news/news_id15897.html" target="_blank" rel="noopener noreferrer"><svg class="pk" aria-hidden="true" style="color:#2b2453"><use href="#i-pk"/></svg>公式ニュース記事を見る<svg class="arr" aria-hidden="true"><use href="#i-arr"/></svg></a>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 開催後の声：事後アンケート結果 -->
+  <section id="survey" class="tone" aria-labelledby="survey-title">
+    <svg class="tone-wave" viewBox="0 0 1440 35" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22C240 2 480 0 720 16S1200 34 1440 10V35H0Z" fill="#fffaf3"/></svg>
+    <div class="wrap">
+      <div class="head">
+        <span class="script reveal">Participant Survey</span>
+        <h2 id="survey-title" class="split">参加者の声・アンケート結果</h2>
+        <p class="survey-lead reveal">参加後アンケートでは、イベントを通して「学長との距離」や「大学への関わり方」に前向きな意識の変化が広がったことがわかりました。</p>
+      </div>
+      <div class="survey-stats">
+        <div class="panel survey-stat box">
+          <span class="survey-stat-k">イベント全体の満足度</span>
+          <span class="survey-stat-v">95.7<small>%</small></span>
+          <p class="survey-stat-desc">5段階評価で「5・4」と回答<br>（平均スコア 4.48 / 5.0）</p>
+        </div>
+        <div class="panel survey-stat box">
+          <span class="survey-stat-k">学長との距離の変化</span>
+          <span class="survey-stat-v">69.6<small>%</small></span>
+          <p class="survey-stat-desc">「学長を身近に感じるようになった」<br>と回答</p>
+        </div>
+        <div class="panel survey-stat box">
+          <span class="survey-stat-k">次の一歩への意欲</span>
+          <span class="survey-stat-v">56.5<small>%</small></span>
+          <p class="survey-stat-desc">「大学を良くする動きに自分も関わりたくなった」<br>と回答</p>
+        </div>
+      </div>
+      <div class="survey-grid">
+        <article class="panel survey-card survey-card-mind box">
+          <span class="survey-tag">OTHER VOICES</span>
+          <h3>ほかにも広がった前向きな変化</h3>
+          <div class="survey-prose">
+            <p><strong>「学内の課題や他の団体の悩みを知ることができた」「課題を解決策とセットで考えられるようになった」「大学に意見を伝えてもいいと思えるようになった」</strong>といった前向きな声が集まりました。</p>
+            <p>また、他団体・他学部の学生とのつながりや、<strong>「次は自分も発表してみたい」「伝える自信がついた」</strong>という次の一歩への意欲も広がっています。</p>
+          </div>
+        </article>
+      </div>
+      <div class="survey-summary reveal">
+        <p>「学長は遠い存在」「不満があっても変えられない」から、<strong>「解決策と一緒に届けてみよう」「自分も大学を良くする動きに関わりたい」へ。</strong>ハロウィンの一夜が、参加者の意識を前向きに動かすきっかけになりました。</p>
+      </div>
+      <p class="survey-note">※ 那須学長と語る HALLOWEEN PARTY 事後アンケート（複数選択可）の集計結果より</p>
+    </div>
+  </section>
+
   <!-- 2. このイベントのひとこと -->
   <section id="concept" data-deco="concept">
+    <svg class="tone-wave" viewBox="0 0 1440 35" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22C240 2 480 0 720 16S1200 34 1440 10V35H0Z" fill="#fbf6ee"/></svg>
     <div class="wrap">
       <div class="about-grid">
         <div class="about-label reveal">
@@ -879,44 +1084,6 @@
             </article>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 表彰 -->
-  <section id="awards" class="tone" aria-labelledby="awards-title">
-    <div class="wrap">
-      <div class="head">
-        <span class="script reveal">Awards</span>
-        <h2 id="awards-title" class="split">受賞者のご紹介</h2>
-        <p class="reveal">20:50〜21:00の「表彰・閉会」にて、仮装大賞と学長賞が贈られました！</p>
-      </div>
-      <div class="awards-grid">
-        <article class="panel award box">
-          <p class="award-label">BEST COSTUME</p>
-          <h3>仮装大賞</h3>
-          <span class="award-winner">所属団体：桃下村塾 ／ 受賞者：レッドさん（コナン）</span>
-          <figure class="award-photo">
-            <img src="images/costume-award-red.jpg" alt="写真左がコナンの仮装をした仮装大賞受賞者のレッドさん、右が那須学長のツーショット" width="1024" height="1366" loading="lazy" decoding="async">
-            <figcaption>写真左：レッドさん（コナン）／右：那須学長</figcaption>
-          </figure>
-          <p>一番仮装が目立ち、会場の視線を集めてハロウィンの夜を盛り上げた仮装が選ばれました。</p>
-          <blockquote class="award-quote award-quote-costume">
-            「中高生に間違われることが多い人生なので、この仮装を選びました。実際に着てみたら、悲しいことにめっちゃ似合ってると思いました。蝶ネクタイ、ありがとうございます！」
-          </blockquote>
-        </article>
-        <article class="panel award award-president box">
-          <p class="award-label">PRESIDENT'S AWARD</p>
-          <h3>学長賞</h3>
-          <span class="award-winner">発表団体：WIZARDS ／ 登壇者：森純名さん</span>
-          <figure class="award-photo">
-            <img src="images/president-award-mori.jpg" alt="学長賞の表彰状と目録を手に笑顔を見せる、WIZARDSの森純名さん" width="1200" height="1594" loading="lazy" decoding="async">
-          </figure>
-          <p>一番提案にインパクトがあり、大学全体の課題へとつながる視点が評価されました。</p>
-          <blockquote class="award-quote">
-            「受賞を励みに、身近な視点が誰かの役に立つと実感しました。発表で終わらせず、提案の実現に向け行動します。」
-          </blockquote>
-        </article>
       </div>
     </div>
   </section>
