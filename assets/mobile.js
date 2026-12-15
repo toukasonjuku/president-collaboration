@@ -175,6 +175,8 @@
     }
     box.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
+    // タブで隠れていた枠が見えるようになったときにも測り直す
+    if ('ResizeObserver' in window) new ResizeObserver(update).observe(box);
     onPhoneChange(setup);
     setup();
   });

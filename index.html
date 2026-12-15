@@ -558,6 +558,28 @@
     .home-board-photos.m-rail > .box { --m-w: 86%; }
     .go-peek { padding-top: 66px; }
     .go-peek > img { width: 128px; height: 128px; }
+    /* 主催者コメント：横にめくるのをやめ、高さを決めた枠の中で上下にスクロールして読む。
+       続きがあるときは枠の上下に影が出る（背景を文章と一緒に動かす local と、枠に固定する scroll の重ね合わせ） */
+    .letter-text.m-scroll {
+      --m-h: 400px;
+      display: block;
+      margin: 0 16px;
+      padding: 16px 14px 6px 16px;
+      overflow-x: hidden;
+      border-radius: 16px;
+      scroll-snap-type: none;
+      background:
+        linear-gradient(var(--cream) 40%, transparent) top / 100% 34px no-repeat local,
+        linear-gradient(transparent, var(--cream) 60%) bottom / 100% 34px no-repeat local,
+        radial-gradient(farthest-side at 50% 0, rgba(43, 36, 83, .2), transparent) top / 100% 12px no-repeat scroll,
+        radial-gradient(farthest-side at 50% 100%, rgba(43, 36, 83, .2), transparent) bottom / 100% 12px no-repeat scroll,
+        var(--cream);
+    }
+    .letter-text.m-scroll.m-scroll-more { -webkit-mask-image: none; mask-image: none; }
+    .letter-text.m-scroll .letter-page { padding: 0; border-radius: 0; background: none; }
+    .letter-text.m-scroll .letter-page + .letter-page { margin-top: .9em; }
+    .letter-pager { display: none; }
+    .letter .m-scroll-hint { margin-top: 4px; }
   }
 </style>
 <noscript><style>.intro{display:none!important}.ch,.reveal,.box,.hero .fv,.hero .art-in{opacity:1!important;transform:none!important;animation:none!important}</style></noscript>
@@ -819,7 +841,7 @@
               <p class="organizer-meta">工学部3回生</p>
             </div>
           </div>
-          <div class="letter-text">
+          <div class="letter-text m-scroll" data-m-label="森岡凛のコメント">
             <div class="letter-page"><p>全体統括として本イベントを企画・運営した、工学部3回生の森岡凛（ドリー）です！ 那須学長や阿部理事、各サークルの幹部や岡大生の皆さんのご協力で、イベントを成功に収めることができました。本当にありがとうございます。皆さんにも、心から楽しんでいただけていたら嬉しいです。</p></div>
             <div class="letter-page"><p>企画のきっかけは、桃下村塾のメンバーや学部の友人から聞いてきた「もうちょっと岡大、こうならないかな〜」という身近な悩みです。AIでアプリや仕組みの試作品をつくりやすくなった今、文理を問わず、学生が悩みを実際に動く解決策にして、学長たちに提案できる場をつくりたいと思いました。ちょうどハロウィンの時期だったので、お菓子やジュースも用意し、気軽に参加しながら課題について真剣に考えられるパーティーにしました。</p></div>
             <div class="letter-page"><p>当日は、発表者の皆さんが「岡大をよりよくしたい」という熱量を持って、課題の発見から解決策までを質の高いプレゼンにまとめてくれました。全ての発表者が、岡大の方針を決める学長・理事ミーティングで再び提案する機会をいただき、いくつもの提案が岡大の公式サービスとして運用されることも決まりました。イベントをきっかけに岡大が少しずつ変わっていくことが、主催者として何より嬉しいです。</p></div>
@@ -841,7 +863,7 @@
               <p class="organizer-meta">大学院修士2回生</p>
             </div>
           </div>
-          <div class="letter-text">
+          <div class="letter-text m-scroll" data-m-label="越智裕介のコメント">
             <div class="letter-page"><p>渉外統括を担当しました、大学院修士2回生、桃下村塾代表の越智裕介（村長）です！</p><p>今回は、那須学長をはじめ、参加してくださった学生団体の皆さんへのお声がけや、関係者間の調整を担当しました。多くの方々のご協力のおかげで、本イベントを実現できたこと、心より感謝しています。</p></div>
             <div class="letter-page"><p>私が今回、何より嬉しかったのは、イベント終了後も発表者の皆さんを学長・理事ミーティングという次の舞台につなげられたことです。学生の想いやアイデアが、実際に大学を動かすきっかけになる。そんな可能性を、今回のイベントを通じて実感しました。</p></div>
             <div class="letter-page"><p>また、桃下村塾という学生団体の可能性をさらに広げ、日頃からお世話になっている岡山大学に、少しでも恩返しができたのではないかと感じています。</p><p>これからも、学生と大学をつなぎ、一人ひとりの挑戦がより大きな価値を生み出すような機会を、桃下村塾としてつくり続けていきたいと思います。</p><p>改めまして、本イベントに関わってくださった皆さん、本当にありがとうございました！</p></div>
@@ -861,7 +883,7 @@
               <p class="organizer-meta">GDP3回生</p>
             </div>
           </div>
-          <div class="letter-text">
+          <div class="letter-text m-scroll" data-m-label="村岡春風のコメント">
             <div class="letter-page"><p>装飾統括を担当しました、GDP3回生・桃下村塾副代表の村岡春風（はるかぜ）です！</p><p>この度は、ハロウィンパーティーにお越しいただき、ありがとうございました。<br>那須学長や阿部理事各団体の皆様をはじめ、多くの方々のお力添えがあったからこそこのイベントを実現することができました。そして何より、当日仮装をして参加してくださった皆さん本当にありがとうございました。</p></div>
             <div class="letter-page"><p>私が装飾統括として最も意識したのは、「堅くなりすぎない空間づくり」です。学長を前に意見を交わす機会は、どうしてもかしこまった雰囲気になりがちですが、今回は学生が主体となって率直に意見をぶつけ合い学生同士の交流の輪を広げる場にしたいという思いから、誰もが自然体で楽しめる空間づくりを目指しました。</p><p>装飾では、ハロウィンらしいオレンジと紫を基調に風船を使って会場を華やかに彩りました。また、照明を少し落としキャンドルの明かりを取り入れることで遊び心のある非日常的な空間を演出しました。</p></div>
             <div class="letter-page"><p>仮装をしてハロウィンの装飾に囲まれながら意見を交わすというこれまでにない新しい試みでしたが、イベント終了後に「楽しかった」「面白かった」という声をたくさんいただき、このイベントを開催した意義を改めて感じることができました。</p><p>ご参加いただいた皆さん、そして開催に携わってくださったすべての方々に心より感謝申し上げます。ありがとうございました！</p></div>
@@ -1202,6 +1224,6 @@
 })();
 </script>
 <script src="/assets/tabs.js"></script>
-<script src="/assets/mobile.js?v=2"></script>
+<script src="/assets/mobile.js?v=3"></script>
 </body>
 </html>
