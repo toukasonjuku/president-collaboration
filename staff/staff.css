@@ -79,6 +79,14 @@
   .lead-letter::before { top: -24px; font-size: 70px; }
   .lead-card + .lead-card { margin-top: 34px; }
 }
+/* スマホ：3人を縦に並べたまま、本文は高さを決めた枠の中で上下にスクロールして読む（枠は assets/mobile.css の .m-scroll） */
+@media (max-width: 599px) {
+  .lead-letter.m-scroll { --m-h: 320px; margin-top: 22px; padding: 26px 12px 4px 2px; border-top: 2px dotted var(--c); }
+  .lead-letter.m-scroll::before { left: -2px; top: -6px; font-size: 54px; }
+  .leads-head { margin-bottom: 26px; }
+  .lead-who { gap: 16px; }
+  .lead-photo { width: 96px; }
+}
 @media (max-width: 599px) {
   .staff-main { padding-block: 52px 26px; }
   .staff-photo { padding: 8px 8px 22px; }

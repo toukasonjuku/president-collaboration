@@ -116,6 +116,14 @@
   .page-hero .intro-copy { margin-bottom: 14px; font-size: 14px; line-height: 1.8; }
   .page-hero-info li { padding-right: 12px; font-size: 13px; gap: 5px; }
   .page-hero-info svg { width: 20px; height: 20px; }
+  /* お菓子の山と学長は小さめにして、目次と本文を早く見せる */
+  .page-hero { padding-top: 22px; }
+  .page-hero-art { height: 196px; }
+  .page-hero-art .pile { bottom: -18px; }
+  .rope ul { padding: 16px 12px 20px; }
+  .rope-line { top: 16px; }
+  .rope li, .rope-10 li { flex-basis: 98px; padding: 0 5px; }
+  .rope b, .rope-10 b { min-height: 2.6em; font-size: 11.5px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .page-hero .page-hero-art * { animation: none; }

@@ -19,3 +19,5 @@
 @media(min-width:700px){.site-footer dl{grid-template-columns:90px 1fr}}
 @media(min-width:960px){.site-footer{padding-bottom:40px}.site-footer .site-footer-inner{grid-template-columns:260px minmax(0,1fr);align-items:start}.site-footer .site-footer-figure{height:62px}.site-footer .site-footer-brand b{font-size:24px}.site-footer .site-footer-nav{grid-column:1/-1}}
 @media(max-width:599px){.site-footer .site-footer-inner{padding-left:20px;padding-right:20px}.site-footer .site-footer-nav{gap:4px 20px}}
+/* スマホ：ページの切り替えは画面下のタブにあるので、フッターのページ一覧は出さない。共催団体は横に流して1行に収める */
+@media(max-width:599px){.site-footer{padding:26px 0 96px}.site-footer .site-footer-inner{gap:14px}.site-footer .site-footer-figure{height:42px}.site-footer .site-footer-brand b{font-size:17px}.site-footer dl{grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:2px 10px}.site-footer dd{margin:0}.site-footer .partner-links{flex-wrap:nowrap;gap:0 14px;overflow-x:auto;scrollbar-width:none;margin-right:-20px;padding-right:20px;white-space:nowrap}.site-footer .partner-links::-webkit-scrollbar{display:none}.site-footer .site-footer-nav{display:none}}
