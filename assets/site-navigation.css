@@ -1,4 +1,4 @@
-/* 4ページ共通のヘッダー。タイトルロゴのスライムと、お菓子のボタンをそろえている。 */
+/* 4ページ共通のヘッダー。お菓子のボタンで各ページへ移る。 */
 .site-header {
   position: relative;
   z-index: 20;
@@ -6,16 +6,7 @@
   color: #fff;
   font-family: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
   letter-spacing: .04em;
-}
-/* 下端から垂れるスライム */
-.site-header::after {
-  content: "";
-  position: absolute;
-  inset: calc(100% - 1px) 0 auto;
-  height: 36px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 36'%3E%3Cpath d='M0 0H420V6H406Q401 6 401 11V11A9 6 0 0 1 383 11V11Q383 6 378 6H370Q365 6 365 11V17A13 13 0 0 1 339 17V11Q339 6 334 6H331Q326 6 326 11V11A8 4 0 0 1 310 11V11Q310 6 305 6H284Q279 6 279 11V12A11 11 0 0 1 257 12V11Q257 6 252 6H245Q240 6 240 11V19A14 14 0 0 1 212 19V11Q212 6 207 6H199Q194 6 194 11V11A8 3 0 0 1 178 11V11Q178 6 173 6H157Q152 6 152 11V15A12 12 0 0 1 128 15V11Q128 6 123 6H117Q112 6 112 11V11A8 7 0 0 1 96 11V11Q96 6 91 6H77Q72 6 72 11V17A14 14 0 0 1 44 17V11Q44 6 39 6H35Q30 6 30 11V11A8 5 0 0 1 14 11V11Q14 6 9 6H0Z' fill='%238ccf3f'/%3E%3Cg fill='%23fff' opacity='.7'%3E%3Cellipse cx='346.8' cy='16' rx='2.2' ry='4.7'/%3E%3Cellipse cx='263.6' cy='11' rx='1.9' ry='4.0'/%3E%3Cellipse cx='220.4' cy='18' rx='2.4' ry='5.0'/%3E%3Cellipse cx='135.2' cy='14' rx='2.0' ry='4.3'/%3E%3Cellipse cx='52.4' cy='16' rx='2.4' ry='5.0'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 420px 36px repeat-x;
-  filter: drop-shadow(0 3px 0 #4f8a1c);
-  pointer-events: none;
+  box-shadow: 0 6px 18px #110d2c40;
 }
 .site-header-inner {
   display: flex;
@@ -99,7 +90,7 @@
 /* PC幅では、どこを読んでいても別のページへ移れるように上へ固定する */
 @media (min-width: 1000px) and (min-height: 600px) {
   .site-header { position: sticky; top: 0; }
-  html { scroll-padding-top: 116px; }
+  html { scroll-padding-top: 96px; }
 }
 @media (max-width: 999px) {
   .site-header-inner { display: grid; justify-content: stretch; }

@@ -240,10 +240,12 @@
   @media (min-width: 960px) { .hero-art { height: 620px; margin: 0 -48px 0 0; } }
   /* お菓子の山：下端を波線の境目に重ねる */
   .hero-art .pile {
-    position: absolute; z-index: 6; right: 0; bottom: -54px; width: 100%; max-width: 732px; height: auto;
+    position: absolute; z-index: 6; right: 0; bottom: -54px; width: 100%; max-width: 827px; height: auto;
     filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .25));
   }
-  @media (min-width: 960px) { .hero-art .pile { width: 112%; max-width: none; right: -44px; bottom: -84px; } }
+  @media (min-width: 960px) { .hero-art .pile { width: 112%; max-width: none; right: 0; bottom: -84px; } }
+  /* 山の右端は画面の外へ出さない（広い画面ではトップの組み方どおり右へ寄せる） */
+  @media (min-width: 1181px) { .hero-art .pile { width: 124%; right: max(-76px, calc((1180px - 100vw) / 2 + 8px)); } }
   main { overflow-x: clip; }
   .hero-art .gakucho {
     position: absolute; z-index: 7; left: 50%; bottom: 0; height: 76%; width: auto; max-width: none;
@@ -535,7 +537,7 @@
 </style>
 <noscript><style>.intro{display:none!important}.ch,.reveal,.box,.hero .fv,.hero .art-in{opacity:1!important;transform:none!important;animation:none!important}</style></noscript>
 <link rel="stylesheet" href="/assets/site-footer.css?v=1">
-<link rel="stylesheet" href="/assets/site-navigation.css?v=3">
+<link rel="stylesheet" href="/assets/site-navigation.css?v=4">
 <link rel="stylesheet" href="/assets/site-links.css?v=2">
 </head>
 <body>
@@ -641,7 +643,7 @@
           <a class="btn fv" style="--d:1950ms" href="/report/"><svg class="pk" aria-hidden="true" style="color:#2b2453"><use href="#i-pk"/></svg>開催レポートを読む<svg class="arr" aria-hidden="true"><use href="#i-arr"/></svg></a>
         </div>
         <div class="hero-art" id="hero-art" aria-hidden="true">
-          <img class="pile art-in" style="--d:300ms" src="images/sweets/sweets-hero-pile.png" alt="" width="732" height="586">
+          <img class="pile art-in" style="--d:300ms" src="images/sweets/sweets-hero-pile.png?v=2" alt="" width="827" height="572">
           <img class="gakucho art-in" style="--d:800ms" src="images/president-thinking.png" alt="アイデアを考える那須学長のイラスト" width="1280" height="1280">
         </div>
       </div>
@@ -966,7 +968,7 @@
       img.alt = '';
       img.loading = container.classList.contains('hero') ? 'eager' : 'lazy';
       img.decoding = 'async';
-      var sizes = {"bean-green": [64, 48], "bean-red": [64, 54], "beans-a": [95, 100], "beans-b": [175, 65], "candy-bag": [124, 235], "choco": [102, 145], "ghost-bat": [220, 138], "ghost-cookie": [102, 125], "hero-left": [130, 270], "hero-pile": [732, 586], "lolli-pink": [94, 118], "popcorn": [120, 220], "pumpkin": [130, 130], "wrap-orange": [152, 135], "wrap-purple": [118, 155]};
+      var sizes = {"bean-green": [64, 48], "bean-red": [64, 54], "beans-a": [95, 100], "beans-b": [175, 65], "candy-bag": [124, 235], "choco": [102, 145], "ghost-bat": [220, 138], "ghost-cookie": [102, 125], "hero-left": [130, 270], "hero-pile": [827, 572], "lolli-pink": [94, 118], "popcorn": [120, 220], "pumpkin": [130, 130], "wrap-orange": [152, 135], "wrap-purple": [118, 155]};
       img.width = sizes[d[0]][0]; img.height = sizes[d[0]][1];
       img.setAttribute('aria-hidden', 'true');
       img.className = 'deco bob' + (d[2] === 'edge' ? ' edge' : '') + (d[5] ? ' pc' : '');
